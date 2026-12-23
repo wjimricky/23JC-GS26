@@ -1,0 +1,6 @@
+{
+  "name": "Gestion Gros Grains & Épices",
+  "description": "Tableau de bord SaaS de gestion de gros grains et épices à Madagascar : commandes, stocks FIFO, livraisons, trésorerie et analyses HS/BS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
