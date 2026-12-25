@@ -35,6 +35,8 @@ type LoaderWin = Window & {
   __appLoaderStart?: number;
   __appLoaderReady?: boolean;
   __enterApp?: () => void;
+  __hideAppLoader?: (force?: boolean) => void;
+  __syncScrollLock?: () => void;
   __disposeAppLoader3D?: () => void;
   __authSession?: {
     getUser: () => VerifiedSession['user'] | null;
@@ -270,7 +272,8 @@ html[data-t="d"] #app-loader {
   box-sizing: border-box !important;
 }
 
-/* Masque les anciens sous-éléments injectés dans index.html */
+/* Masque les éventuels éléments méta cachés injectés dans index.html */
+#app-loader > .apl-brand-meta,
 #app-loader > .apl-top,
 #app-loader > .apl-dock,
 #app-loader > #apl-fade {
@@ -495,7 +498,7 @@ html[data-t="d"] #app-loader {
   background: var(--gs-accent);
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 240ms var(--gs-ease), background-color 180ms var(--gs-ease);
+  transition: background-color 180ms var(--gs-ease);
   will-change: transform;
 }
 
@@ -1336,6 +1339,61 @@ export function mountWorkflow3DLoader(): void {
   let selectedRole: SpaceRole = 'admin';
   let disposed = false;
   let viewTimer = 0;
+  let animRaf = 0;
+  let holdTimer = 0;
+  let hideTimer = 0;
+  let canCloseLoader = false;
+
+  const nowFn = () =>
+    typeof window.performance?.now === 'function' ? window.performance.now() : Date.now();
+
+  const finishHideLoader = () => {
+    if (!canCloseLoader) return;
+    if (rootLoader.dataset.done === '1') return;
+    rootLoader.dataset.done = '1';
+    rootLoader.setAttribute('aria-busy', 'false');
+    if (animRaf) {
+      window.cancelAnimationFrame(animRaf);
+      animRaf = 0;
+    }
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+    if (hideTimer) {
+      window.clearTimeout(hideTimer);
+      hideTimer = 0;
+    }
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        rootLoader.classList.add('is-done');
+        if (typeof win.__syncScrollLock === 'function') win.__syncScrollLock();
+        hideTimer = window.setTimeout(() => {
+          hideTimer = 0;
+          rootLoader.hidden = true;
+          if (typeof win.__disposeAppLoader3D === 'function') win.__disposeAppLoader3D();
+          if (typeof win.__syncScrollLock === 'function') win.__syncScrollLock();
+        }, 280);
+      });
+    });
+  };
+
+  // Aucun appel externe ne peut fermer le loader avant la fin des 3 conditions.
+  win.__enterApp = () => {
+    if (!canCloseLoader) {
+      win.__appLoaderReady = true;
+      if (rootLoader.dataset.done !== '1') rootLoader.dataset.ready = '1';
+      return;
+    }
+    finishHideLoader();
+  };
+  win.__hideAppLoader = (force?: boolean) => {
+    win.__appLoaderReady = true;
+    if (rootLoader.dataset.done !== '1') rootLoader.dataset.ready = '1';
+    if (force === true && canCloseLoader) {
+      finishHideLoader();
+    }
+  };
 
   // Exposition d'accès en mémoire uniquement (aucun jeton dans localStorage/sessionStorage)
   const authFetch = async (input: RequestInfo | URL, init: RequestInit = {}) => {
@@ -1891,13 +1949,23 @@ export function mountWorkflow3DLoader(): void {
     }
   });
 
-  /* ── EXÉCUTION RÉELLE DU PRELOADER (aucune attente artificielle) ────────── */
-  function setProgressState(completedCount: number, activeIdx: number, failed = false, msg?: string): void {
-    const total = TIMELINE_STEPS.length;
-    const pct = Math.round((Math.min(completedCount, total) / total) * 100);
-    const isComplete = !failed && completedCount >= total;
+  /* ── EXÉCUTION DU PRELOADER (3,5 s min + chargement réel + 100 % animé) ─── */
+  const MIN_LOADER_MS = 3500;
+  const READY_HOLD_MS = 450;
 
-    barFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+  function renderVisualProgress(
+    ratio: number,
+    completedCount: number,
+    activeIdx: number,
+    failed = false,
+    msg?: string,
+  ): void {
+    const total = TIMELINE_STEPS.length;
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const pct = Math.round(clamped * 100);
+    const isComplete = !failed && completedCount >= total && pct >= 100;
+
+    barFill.style.transform = `scaleX(${clamped.toFixed(4)})`;
     barTrack.setAttribute('aria-valuenow', String(pct));
     barTrack.classList.toggle('is-ready', isComplete);
     barTrack.classList.toggle('is-error', failed);
@@ -1934,12 +2002,83 @@ export function mountWorkflow3DLoader(): void {
   }
 
   let running = false;
-  async function runRealLoad(): Promise<void> {
+  async function runRealLoad(isRetry = false): Promise<void> {
     if (running || disposed) return;
     running = true;
+    canCloseLoader = false;
+    if (animRaf) {
+      window.cancelAnimationFrame(animRaf);
+      animRaf = 0;
+    }
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+    if (viewTimer) {
+      window.clearTimeout(viewTimer);
+      viewTimer = 0;
+    }
+
     errorBox.hidden = true;
     showView('preloader');
+    rootLoader.hidden = false;
+    rootLoader.dataset.done = '0';
+    rootLoader.classList.remove('is-done');
     rootLoader.setAttribute('aria-busy', 'true');
+
+    const total = TIMELINE_STEPS.length;
+    const startMs =
+      !isRetry && typeof win.__appLoaderStart === 'number' && Number.isFinite(win.__appLoaderStart)
+        ? win.__appLoaderStart
+        : nowFn();
+
+    let realCompletedCount = 0;
+    let realAllDone = false;
+    let loadFailed = false;
+    let failedIdx = -1;
+    let displayedRatio = 0;
+
+    renderVisualProgress(0, 0, 0, false);
+
+    // Lance la progression visuelle fluide en parallèle du chargement réel
+    const animPromise = new Promise<void>((resolve) => {
+      const tick = () => {
+        if (disposed || loadFailed) {
+          animRaf = 0;
+          resolve();
+          return;
+        }
+        const elapsed = Math.max(0, nowFn() - startMs);
+        const timeRatio = Math.min(1, elapsed / MIN_LOADER_MS);
+
+        if (realAllDone) {
+          // Si le chargement réel a pris plus de 3,5 s, termine aussitôt à 100 % sans délai inutile
+          displayedRatio = timeRatio >= 1 ? 1 : Math.max(displayedRatio, timeRatio);
+          const timeDoneSteps = Math.floor(displayedRatio * total);
+          const shownDone = displayedRatio >= 1 ? total : Math.min(total - 1, timeDoneSteps);
+          const shownActive = Math.min(shownDone, total - 1);
+          renderVisualProgress(displayedRatio, shownDone, shownActive, false);
+
+          if (elapsed >= MIN_LOADER_MS && displayedRatio >= 1) {
+            animRaf = 0;
+            resolve();
+            return;
+          }
+        } else {
+          // Tant que le chargement réel n'est pas terminé : jamais 100 %, et seulement les étapes réellement terminées
+          const capBeforeDone = Math.min(0.96, (realCompletedCount + 0.8) / total);
+          const target = Math.min(timeRatio, capBeforeDone);
+          displayedRatio = Math.max(displayedRatio, target);
+          const timeDoneSteps = Math.floor(displayedRatio * total);
+          const shownDone = Math.min(realCompletedCount, timeDoneSteps, total - 1);
+          const shownActive = Math.min(Math.min(realCompletedCount, shownDone), total - 1);
+          renderVisualProgress(displayedRatio, shownDone, shownActive, false);
+        }
+
+        animRaf = window.requestAnimationFrame(tick);
+      };
+      animRaf = window.requestAnimationFrame(tick);
+    });
 
     const tasks: Array<() => Promise<void>> = [
       // 1. Réception paddy : initialisation du DOM
@@ -1977,47 +2116,56 @@ export function mountWorkflow3DLoader(): void {
       },
     ];
 
-    let failedIdx = -1;
     try {
       for (let i = 0; i < tasks.length; i++) {
         if (disposed) return;
         failedIdx = i;
-        setProgressState(i, i, false);
         await tasks[i]();
-        setProgressState(i + 1, i + 1, false);
+        realCompletedCount = i + 1;
       }
+      realAllDone = true;
 
-      if (disposed) return;
+      // Attend que les 3 conditions soient remplies :
+      // 1) >= 3,5 s écoulées, 2) chargement réel terminé, 3) animation à 100 % et toutes les étapes « Terminée »
+      await animPromise;
+      if (disposed || loadFailed) return;
+
+      renderVisualProgress(1, total, total - 1, false);
+      win.__appLoaderReady = true;
+      rootLoader.dataset.ready = '1';
       rootLoader.setAttribute('aria-busy', 'false');
-      setProgressState(tasks.length, tasks.length, false);
 
       // Accès rapide pour la conception : désactive l'écran de mot de passe obligatoire au démarrage.
       // Passer REQUIRE_PASSWORD_GATE à true pour réactiver la demande de connexion serveur.
       const REQUIRE_PASSWORD_GATE = false;
       if (!REQUIRE_PASSWORD_GATE) {
-        if (typeof win.__enterApp === 'function') {
-          win.__enterApp();
-        } else if (loaderEl) {
-          loaderEl.dataset.done = '1';
-          loaderEl.classList.add('is-done');
-          window.setTimeout(() => {
-            if (loaderEl) loaderEl.hidden = true;
-          }, 150);
-        }
+        holdTimer = window.setTimeout(() => {
+          holdTimer = 0;
+          if (disposed) return;
+          canCloseLoader = true;
+          finishHideLoader();
+        }, READY_HOLD_MS);
         return;
       }
 
       // Transition courte vers l'écran de choix d'espace (laisse lire « 100 % · Espace prêt »)
       viewTimer = window.setTimeout(() => {
+        viewTimer = 0;
         if (disposed) return;
+        canCloseLoader = true;
         showView('choice');
         spaceButtons.admin.btn.focus();
-      }, 240);
+      }, READY_HOLD_MS);
     } catch (err) {
+      loadFailed = true;
+      if (animRaf) {
+        window.cancelAnimationFrame(animRaf);
+        animRaf = 0;
+      }
       const idx = Math.max(0, failedIdx);
       const message =
         err instanceof Error && err.message ? err.message : TIMELINE_STEPS[idx].errorLabel;
-      setProgressState(idx, idx, true, 'Échec du chargement');
+      renderVisualProgress(Math.min(displayedRatio, idx / total), idx, idx, true, 'Échec du chargement');
       errorMsgText.textContent = message;
       errorBox.hidden = false;
       rootLoader.setAttribute('aria-busy', 'false');
@@ -2028,17 +2176,29 @@ export function mountWorkflow3DLoader(): void {
   }
 
   retryBtn.addEventListener('click', () => {
-    void runRealLoad();
+    void runRealLoad(true);
   });
 
   // Lance le chargement réel immédiatement
-  void runRealLoad();
+  void runRealLoad(false);
 
   win.__disposeAppLoader3D = () => {
-    // Garde l'instance prête pour une réouverture après déconnexion ; annule juste le timer en cours.
+    // Garde l'instance prête pour une réouverture après déconnexion ; annule juste les timers en cours.
     if (viewTimer) {
       window.clearTimeout(viewTimer);
       viewTimer = 0;
+    }
+    if (holdTimer) {
+      window.clearTimeout(holdTimer);
+      holdTimer = 0;
+    }
+    if (hideTimer) {
+      window.clearTimeout(hideTimer);
+      hideTimer = 0;
+    }
+    if (animRaf) {
+      window.cancelAnimationFrame(animRaf);
+      animRaf = 0;
     }
     disposed = false;
   };

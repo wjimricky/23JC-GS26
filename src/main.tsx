@@ -106,6 +106,8 @@ declare global {
     __onLotCostChartReady?: () => void;
     __onBfrChartReady?: () => void;
     __onWarehouseFifoReady?: () => void;
+    __buildXlsxBlob?: (payload: import('./export/xlsxBuilder.ts').XlsxSheetPayload) => Promise<Blob>;
+    __buildMultiSheetXlsxBlob?: (payload: import('./export/xlsxBuilder.ts').XlsxMultiSheetPayload) => Promise<Blob>;
   }
 }
 
@@ -118,6 +120,14 @@ window.renderTreasuryStackedChart = renderTreasuryStackedChart;
 window.renderLotCostBreakdownChart = renderLotCostBreakdownChart;
 window.renderBfrLineChart = renderBfrLineChart;
 window.renderWarehouseFifoChart = renderWarehouseFifoChart;
+window.__buildXlsxBlob = async (payload) => {
+  const mod = await import('./export/xlsxBuilder.ts');
+  return mod.buildXlsxBlobFromPayload(payload);
+};
+window.__buildMultiSheetXlsxBlob = async (payload) => {
+  const mod = await import('./export/xlsxBuilder.ts');
+  return mod.buildMultiSheetXlsxBlob(payload);
+};
 if (typeof window.__onD3PieReady === 'function') {
   window.__onD3PieReady();
 }
