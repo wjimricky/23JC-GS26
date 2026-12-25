@@ -1303,6 +1303,237 @@ a.is-active,[data-go].is-active:not(.k):not(.saas-kpi):not(.lkc),[data-fc].is-ac
   #dg.ppdg .ppdg-rz-se{width:34px;height:34px;padding:6px}
 }
 @media(pointer:coarse){.gfb .seg button{min-height:44px}}
+
+/* ============================================================================
+   HEADER — FRONTEND DESIGN (LEDGER FINANCIER & AGRICOLE)
+   Placé avant #st-dyn afin de respecter 100 % des réglages
+   « Paramètres du site > En-tête et navigation > Header ».
+   ============================================================================ */
+#app-hd.site-main-header{
+  gap:8px;
+  padding:4px 12px;
+  background:var(--sf);
+  color:var(--hd-fg,var(--ink));
+  border:1px solid var(--ln);
+  border-radius:var(--r2,10px);
+  box-shadow:none;
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease,box-shadow .14s ease;
+}
+#app-hd.site-main-header .ht{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  flex:1 1 auto;
+}
+#app-hd.site-main-header .ht-tx{
+  min-width:0;
+  flex:1 1 auto;
+}
+#app-hd.site-main-header .ht h1{
+  margin:0;
+  font-family:"Schibsted Grotesk",system-ui,sans-serif;
+  font-size:calc(15.5px * var(--font-scale,1));
+  font-weight:700;
+  letter-spacing:-0.02em;
+  line-height:1.2;
+  color:var(--hd-fg,var(--ink));
+}
+#app-hd.site-main-header .ht small{
+  margin-top:1px;
+  font-size:calc(12px * var(--font-scale,1));
+  font-weight:400;
+  line-height:1.25;
+  color:var(--hd-text-mut,var(--mut));
+}
+#app-hd.site-main-header .hbx{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex:none;
+}
+#app-hd.site-main-header .hsp{
+  display:none;
+}
+#app-hd.site-main-header .hbx>.ib,
+#app-hd.site-main-header .hbx>.sp{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:32px;
+  height:32px;
+  padding:0;
+  border-radius:8px;
+  border:1px solid var(--hd-ib-bd,transparent);
+  background:var(--hd-ib-bg,transparent);
+  color:var(--hd-fg,var(--mut));
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+#app-hd.site-main-header .hbx>.sp{
+  border-color:var(--hd-ib-bd,var(--ln));
+  background:var(--hd-ib-bg,var(--inp));
+  color:var(--hd-fg,var(--ink));
+}
+#app-hd.site-main-header .hbx>.ib svg,
+#app-hd.site-main-header .hbx>.sp svg{
+  width:16px;
+  height:16px;
+  stroke-width:1.85;
+}
+#app-hd.site-main-header .hbx>.ib:hover:not(:disabled),
+#app-hd.site-main-header .hbx>.sp:hover:not(:disabled){
+  background:var(--hd-hv,color-mix(in srgb,var(--p) 9%,var(--sf)));
+  border-color:color-mix(in srgb,var(--p) 28%,var(--ln));
+  color:var(--hd-hv-fg,var(--p));
+}
+#app-hd.site-main-header .hbx>.ib:active:not(:disabled),
+#app-hd.site-main-header .hbx>.sp:active:not(:disabled){
+  background:color-mix(in srgb,var(--p) 15%,var(--sf));
+}
+#app-hd.site-main-header .hbx>.ib[aria-expanded="true"],
+#app-hd.site-main-header .hbx>.ib[aria-pressed="true"],
+#app-hd.site-main-header .hbx>.ib.is-active,
+#app-hd.site-main-header .hbx>.sp[aria-expanded="true"]{
+  background:var(--hd-act,color-mix(in srgb,var(--p) 14%,var(--sf)));
+  border-color:var(--hd-act,color-mix(in srgb,var(--p) 40%,var(--ln)));
+  color:var(--hd-act-fg,var(--p));
+}
+#app-hd.site-main-header .hbx>.ib:disabled,
+#app-hd.site-main-header .hbx>.sp:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+#app-hd.site-main-header .ib b{
+  top:-3px;
+  right:-3px;
+  min-width:16px;
+  height:16px;
+  padding:0 4px;
+  border-radius:4px;
+  background:var(--no,#DC2626);
+  color:#fff;
+  font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;
+  font-weight:700;
+  line-height:16px;
+  font-variant-numeric:tabular-nums;
+  border:1px solid var(--sf);
+}
+#app-hd.site-main-header .nav-stk-al{
+  border-radius:8px;
+  height:32px;
+  padding:0 8px;
+  gap:6px;
+  font-size:12px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+#app-hd.site-main-header .hdv{
+  width:1px;
+  height:20px;
+  margin:0 4px;
+  flex:none;
+  background:color-mix(in srgb,var(--hd-fg,var(--ln)) 20%,var(--ln));
+}
+#app-hd.site-main-header button.me{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  padding:2px 8px 2px 3px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--hd-fg,var(--ink));
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease;
+}
+#app-hd.site-main-header button.me:hover,
+#app-hd.site-main-header button.me[aria-expanded="true"]{
+  background:var(--hd-hv,color-mix(in srgb,var(--p) 8%,var(--sf)));
+  border-color:color-mix(in srgb,var(--p) 22%,var(--ln));
+}
+#app-hd.site-main-header button.me .mav{
+  width:28px;
+  height:28px;
+  border-radius:7px;
+  background:color-mix(in srgb,var(--p) 13%,var(--sf));
+  color:var(--p);
+  border:1px solid color-mix(in srgb,var(--p) 22%,transparent);
+}
+#app-hd.site-main-header button.me .mtx strong{
+  font-size:calc(13px * var(--font-scale,1));
+  font-weight:600;
+  line-height:1.2;
+  color:var(--hd-fg,var(--ink));
+}
+#app-hd.site-main-header button.me .mtx small{
+  font-size:calc(12px * var(--font-scale,1));
+  font-weight:400;
+  line-height:1.2;
+  color:var(--hd-text-mut,var(--mut));
+}
+#app-hd.site-main-header button.me .mch{
+  width:14px;
+  height:14px;
+  color:var(--hd-text-mut,var(--mut));
+  transition:transform .16s ease;
+}
+#app-hd.site-main-header button.me[aria-expanded="true"] .mch{
+  transform:rotate(180deg);
+}
+#app-hd.site-main-header :is(button,.ib,.sp,.me,.nav-stk-al):focus-visible{
+  outline:2px solid var(--p);
+  outline-offset:2px;
+}
+@media(max-width:899px){
+  #app-hd.site-main-header{
+    gap:4px;
+    padding:4px 8px;
+  }
+  #app-hd.site-main-header .ht small{
+    display:none;
+  }
+  #app-hd.site-main-header .hdv{
+    height:18px;
+    margin:0 2px;
+  }
+  #app-hd.site-main-header .hbx{
+    gap:2px;
+  }
+  #app-hd.site-main-header .hbx>.ib,
+  #app-hd.site-main-header .hbx>.sp{
+    border-radius:8px;
+    min-width:34px;
+    min-height:36px;
+  }
+  #app-hd.site-main-header button.me{
+    min-width:44px;
+    min-height:44px;
+    padding:2px 4px;
+    justify-content:center;
+  }
+}
+@media(max-width:640px){
+  #app-hd.site-main-header .me .mtx,
+  #app-hd.site-main-header .me .mch{
+    display:none;
+  }
+  #app-hd.site-main-header .hdv{
+    display:none;
+  }
+  #app-hd.site-main-header .ht h1{
+    font-size:calc(14px * var(--font-scale,1));
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #app-hd.site-main-header,
+  #app-hd.site-main-header .hbx>.ib,
+  #app-hd.site-main-header .hbx>.sp,
+  #app-hd.site-main-header button.me,
+  #app-hd.site-main-header button.me .mch{
+    transition:none!important;
+  }
+}
 </style><style id="nv-css">
 html #stwin .st-tabs,html .st-tabs{border-radius:0}
 html .nvg{opacity:var(--nvg-o,1);transition:opacity .15s}html .nvg:hover,html .nvg:focus-within{opacity:1}
@@ -1426,7 +1657,7 @@ html[data-t="d"] #app-loader{background:var(--bg,#111312);color:var(--ink,#F1F2E
 </head><body>
 <div id="app-loader" role="dialog" aria-modal="true" aria-busy="true" aria-label="Chargement de l’application"><div class="apl-brand-meta" hidden aria-hidden="true"><div class="apl-mark"></div><div class="apl-txt"><strong>Gros Grains — Gestion &amp; Épices</strong></div></div><div id="apl-3d-stage"></div></div>
 <script>(function(){try{var p=window.__brPre;if(!p)return;var ic={cube:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',grain:'<path d="M12 21V8"/><path d="M12 8c-2.8 0-4.5-1.7-4.5-4.5C10.3 3.5 12 5.2 12 8zM12 8c2.8 0 4.5-1.7 4.5-4.5C13.7 3.5 12 5.2 12 8z"/><path d="M12 13.5c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 13.5c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5z"/><path d="M12 19c-2.8 0-4.5-1.7-4.5-4.5 2.8 0 4.5 1.7 4.5 4.5zM12 19c2.8 0 4.5-1.7 4.5-4.5-2.8 0-4.5 1.7-4.5 4.5z"/>',spice:'<path d="M12 2c-3 4-7 6.5-7 11a7 7 0 0 0 14 0c0-4.5-4-7-7-11z"/><path d="M12 9v9M12 14l3-2.5M12 16l-3-2.5"/>',scale:'<path d="M12 3v18M6 21h12M4 7h16"/><path d="M6 7l-3 6h6zM18 7l-3 6h6z"/>',store:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/>'};var ld=document.getElementById("app-loader");if(!ld)return;var mk=ld.querySelector(".apl-mark");if(mk){if(p.br_logo_show===false){mk.innerHTML="";}else if(p.br_logo_type==="custom"&&p.br_logo_img){var im=document.createElement("img");im.alt="";im.referrerPolicy="no-referrer";im.src=String(p.br_logo_img);mk.innerHTML="";mk.appendChild(im);}else if(p.br_logo_type&&ic[p.br_logo_type]){mk.innerHTML='<svg viewBox="0 0 24 24">'+ic[p.br_logo_type]+'</svg>';}}var g=p.br_grain_show!==false?String(p.br_grain_txt!=null?p.br_grain_txt:"Gros Grains").trim():"";var s=p.br_sub_show!==false?String(p.br_sub_txt!=null?p.br_sub_txt:"Gestion & Épices").trim():"";var lbl=[g,s].filter(Boolean).join(" — ")||"Gros Grains — Gestion & Épices";var st=ld.querySelector(".apl-txt strong");if(st)st.textContent=lbl;document.title=lbl;}catch(_){}})();</script>
-<div id="app-top" class="top site-header-shell"><header id="app-hd" class="app-hd site-main-header" data-site-header="1"><button type="button" class="ib tsb-mob-btn" id="tsb-mob-btn" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="ht"><div class="ht-tx"><h1><span class="br-title"><span class="br-grain">Gros Grains</span><span class="br-sep" aria-hidden="true"> — </span><span class="br-sub">Gestion &amp; Épices</span></span><small>Commande · décorticage · transport · réception · stockage · livraison · paiement · finances</small></h1></div></div><div class="hbx"><button class="sp" id="bs" type="button" aria-label="Rechercher (Ctrl+K)" data-ui-title="Rechercher (Ctrl+K)" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.5 20.5"/></svg></button><div class="hsp"></div><button type="button" class="nav-stk-al" id="nav-stk-al" hidden aria-label="Stock minimum atteint — ouvrir l’onglet Stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span class="nav-stk-txt">Stock min</span><b class="nav-stk-cnt">0</b></button><button type="button" class="ib" id="bbk" data-a="qbk" aria-label="Sauvegarde et restauration rapide" title="Sauvegarde et restauration rapide (localStorage)" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></button><button type="button" class="ib" id="bt" aria-label="Thème personnalisé" data-ui-title="Thème personnalisé" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5c2 0 3-1 3-2.5"/></svg></button><button type="button" class="ib" id="ba" aria-label="Alertes" data-ui-title="Alertes" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><b id="bn" hidden></b></button><button type="button" class="ib" id="bm" aria-label="Manuel" title="Manuel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 8 4.5 4 4.5v13c4 0 6.3.5 8 2 1.7-1.5 4-2 8-2v-13c-4 0-6.3.5-8 2z"/><path d="M12 6.5v13"/></svg></button><button type="button" class="ib" id="bg" aria-label="Glossaire et aide" title="Glossaire et aide" aria-expanded="false">?</button><button type="button" class="ib" id="th" aria-label="Clair ou sombre" data-ui-title="Clair ou sombre" aria-pressed="false"><svg class="th-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 2v14a7 7 0 0 1 0-14z"/></svg></button></div><span class="hdv" aria-hidden="true"></span><button type="button" class="me" id="bu"><i class="mav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 20.5c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg></i><span class="mtx"><strong id="bun">Utilisateur</strong><small id="bur"></small></span><svg class="mch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></header>
+<div id="app-top" class="top site-header-shell"><header id="app-hd" class="app-hd site-main-header" data-site-header="1"><button type="button" class="ib tsb-mob-btn" id="tsb-mob-btn" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="ht"><div class="ht-tx"><h1><span class="br-title"><span class="br-grain">Gros Grains</span><span class="br-sep" aria-hidden="true"> — </span><span class="br-sub">Gestion &amp; Épices</span></span><small>Commande · décorticage · transport · réception · stockage · livraison · paiement · finances</small></h1></div></div><div class="hbx"><button class="sp" id="bs" type="button" aria-label="Rechercher (Ctrl+K)" data-ui-title="Rechercher (Ctrl+K)" aria-haspopup="listbox" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.25"/><path d="M15.2 15.2L20.5 20.5"/></svg></button><div class="hsp"></div><button type="button" class="nav-stk-al" id="nav-stk-al" hidden aria-label="Stock minimum atteint — ouvrir l’onglet Stock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg><span class="nav-stk-txt">Stock min</span><b class="nav-stk-cnt">0</b></button><button type="button" class="ib" id="bbk" data-a="qbk" aria-label="Sauvegarde et restauration rapide" title="Sauvegarde et restauration rapide (localStorage)" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></button><button type="button" class="ib" id="bt" aria-label="Thème personnalisé" data-ui-title="Thème personnalisé" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5c2 0 3-1 3-2.5"/></svg></button><button type="button" class="ib" id="ba" aria-label="Alertes" data-ui-title="Alertes" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4z"/><path d="M10 21h4"/></svg><b id="bn" hidden></b></button><button type="button" class="ib" id="bm" aria-label="Manuel" title="Manuel" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5 8 4.5 4 4.5v13c4 0 6.3.5 8 2 1.7-1.5 4-2 8-2v-13c-4 0-6.3.5-8 2z"/><path d="M12 6.5v13"/></svg></button><button type="button" class="ib" id="bg" aria-label="Glossaire et aide" title="Glossaire et aide" aria-haspopup="dialog" aria-expanded="false">?</button><button type="button" class="ib" id="th" aria-label="Clair ou sombre" data-ui-title="Clair ou sombre" aria-pressed="false"><svg class="th-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9zm0 2v14a7 7 0 0 1 0-14z"/></svg></button></div><span class="hdv" aria-hidden="true"></span><button type="button" class="me" id="bu" aria-haspopup="menu" aria-expanded="false"><i class="mav" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 20.5c.6-3.9 3.7-6.2 7.5-6.2s6.9 2.3 7.5 6.2"/></svg></i><span class="mtx"><strong id="bun">Utilisateur</strong><small id="bur"></small></span><svg class="mch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></header>
 <nav id="nav" class="tsb site-main-sidebar" data-site-sidebar="1" role="navigation" aria-label="Navigation principale"></nav></div><main id="m"></main>
 <dialog id="dg"><form method="dialog" id="fm"></form></dialog>
 <dialog id="ad" class="adlg" aria-labelledby="adt"></dialog>
@@ -1572,24 +1803,22 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   gap: 1px;
 }
 #nav.tsb .tsb-brand strong {
-  font-size: calc(12px * var(--font-scale, 1));
+  font-size: calc(14px * var(--font-scale, 1));
   font-weight: 700;
-  letter-spacing: -.02em;
+  letter-spacing: -.018em;
   color: var(--tsb-fg);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.25;
 }
 #nav.tsb .tsb-brand small {
-  font-size: calc(9.5px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 500;
-  letter-spacing: .005em;
+  letter-spacing: 0;
   color: var(--tsb-fg-mut);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.2;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.3;
 }
 
 #nav.tsb .tsb-col-btn,
@@ -1686,10 +1915,10 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   justify-content: flex-start !important;
   gap: 7px !important;
   text-align: left !important;
-  font-size: calc(var(--tsb-fs, 11.5px) * var(--font-scale, 1)) !important;
+  font-size: calc(max(14px, var(--tsb-fs, 14px)) * var(--font-scale, 1)) !important;
   font-weight: 600 !important;
-  letter-spacing: -.012em !important;
-  line-height: 1.25 !important;
+  letter-spacing: -.01em !important;
+  line-height: 1.35 !important;
   cursor: pointer;
   transition: background-color .14s ease, color .14s ease !important;
 }
@@ -1700,12 +1929,12 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
 }
 #nav.tsb .tsb-grp.is-open > .tsb-grp-btn {
   color: var(--tsb-fg) !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 #nav.tsb .tsb-grp.has-active > .tsb-grp-btn {
   color: var(--tsb-fg) !important;
   background: color-mix(in srgb, var(--tsb-ic) 7%, transparent) !important;
-  font-weight: 700 !important;
+  font-weight: 600 !important;
 }
 #nav.tsb .tsb-grp.has-active:not(.is-open) > .tsb-grp-btn {
   background: color-mix(in srgb, var(--tsb-ic) 12%, transparent) !important;
@@ -1739,12 +1968,12 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
 #nav.tsb .tsb-grp-lbl {
   flex: 1 !important;
   min-width: 0 !important;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
   display: block !important;
   text-align: left !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
   margin: 0 !important;
 }
 #nav.tsb .tsb-grp-chev {
@@ -1774,16 +2003,16 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
 /* Compteur numérique tabulaire (alerte réelle uniquement, forme sobre) */
 #nav.tsb .tsb-grp-nb {
   flex: none;
-  min-width: 16px;
-  height: 15px;
-  padding: 0 4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   border-radius: 4px;
   background: var(--no, #DC2626);
   color: #fff;
   font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 19px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1842,9 +2071,9 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   justify-content: flex-start !important;
   gap: 7px !important;
   text-align: left !important;
-  font-size: calc(var(--tsb-fs, 11.5px) * var(--font-scale, 1)) !important;
+  font-size: calc(max(14px, var(--tsb-fs, 14px)) * var(--font-scale, 1)) !important;
   font-weight: 500 !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
   cursor: pointer;
   transition: background-color .14s ease, color .14s ease !important;
 }
@@ -1892,27 +2121,27 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
 #nav.tsb .tsb-item span {
   flex: 1 !important;
   min-width: 0 !important;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: break-word;
   display: block !important;
   text-align: left !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
   margin: 0 !important;
 }
 #nav.tsb .tsb-item .nb {
   position: static !important;
   flex: none;
-  min-width: 16px;
-  height: 15px;
-  padding: 0 4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   border-radius: 4px;
   background: var(--no, #DC2626);
   color: #fff;
   font-family: "JetBrains Mono", monospace;
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 15px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 19px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -1945,10 +2174,10 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   justify-content: flex-start !important;
   gap: 7px !important;
   text-align: left !important;
-  font-size: calc(10.5px * var(--font-scale, 1)) !important;
+  font-size: calc(14px * var(--font-scale, 1)) !important;
   font-weight: 600 !important;
   letter-spacing: -.01em !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
   cursor: pointer;
   transition: background-color .14s ease, color .14s ease !important;
 }
@@ -2039,10 +2268,10 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   gap: 4px;
 }
 #nav.tsb .tsb-help-txt strong {
-  font-size: calc(10px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 600;
   color: var(--tsb-fg-mut);
-  line-height: 1.2;
+  line-height: 1.3;
 }
 #nav.tsb .tsb-help-txt span {
   display: none;
@@ -2055,30 +2284,32 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
 #nav.tsb .tsb-help-btn {
   width: auto !important;
   height: auto !important;
-  min-height: 25px !important;
-  padding: 3px 6px !important;
+  min-height: 30px !important;
+  padding: 5px 7px !important;
   border-radius: 6px !important;
   border: 1px solid var(--tsb-help-bd) !important;
   background: var(--tsb-help-bg) !important;
   color: var(--tsb-fg-soft) !important;
-  font-size: calc(10.5px * var(--font-scale, 1)) !important;
+  font-size: calc(12px * var(--font-scale, 1)) !important;
   font-weight: 600 !important;
+  line-height: 1.25 !important;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 4px !important;
   cursor: pointer;
-  white-space: nowrap !important;
-  overflow: hidden;
+  white-space: normal !important;
+  overflow: visible;
+  text-align: center !important;
   transition: background-color .14s ease, border-color .14s ease, color .14s ease !important;
 }
 #nav.tsb .tsb-help-btn.is-full {
   width: 100% !important;
 }
 #nav.tsb .tsb-help-btn span {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  overflow-wrap: break-word;
 }
 #nav.tsb .tsb-help-btn:hover {
   border-color: color-mix(in srgb, var(--tsb-fg) 22%, var(--tsb-help-bd)) !important;
@@ -2115,8 +2346,8 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   border: 1px solid var(--tsb-help-bd);
   background: var(--tsb-help-bg);
   color: var(--tsb-fg);
-  font-size: calc(10.5px * var(--font-scale, 1));
-  line-height: 1.25;
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.3;
   text-align: left;
   cursor: pointer;
   transition: background-color .14s ease, border-color .14s ease;
@@ -2171,19 +2402,19 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   gap: 1px;
 }
 #nav.tsb .tsb-sync-txt strong {
-  font-size: calc(10.5px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
   font-weight: 600;
+  line-height: 1.25;
   color: var(--tsb-fg);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 #nav.tsb .tsb-sync-txt small {
-  font-size: calc(9.5px * var(--font-scale, 1));
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.25;
   color: var(--tsb-fg-mut);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: break-word;
   font-variant-numeric: tabular-nums;
 }
 #nav.tsb .tsb-sync-rail {
@@ -2201,8 +2432,9 @@ html body.tsb-ready #app-hd .tsb-mob-btn svg {
   border: 1px solid color-mix(in srgb, var(--p, #5B5CE6) 40%, var(--tsb-help-bd));
   background: color-mix(in srgb, var(--p, #5B5CE6) 10%, var(--tsb-help-bg));
   color: var(--tsb-fg);
-  font-size: calc(10.5px * var(--font-scale, 1));
+  font-size: calc(12.5px * var(--font-scale, 1));
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   transition: background-color .14s ease, border-color .14s ease;
 }
@@ -2619,13 +2851,14 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
   to { opacity: 1; transform: none; }
 }
 .tsb-pop-hd {
-  padding: 5px 8px 7px;
+  padding: 6px 8px 8px;
   margin-bottom: 4px;
   border-bottom: 1px solid var(--ln);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: -.01em;
   color: var(--ink);
+  line-height: 1.3;
 }
 .tsb-pop-list {
   display: flex;
@@ -2647,9 +2880,9 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.35;
   text-align: left;
   cursor: pointer;
   transition: background-color .14s ease, color .14s ease;
@@ -2686,23 +2919,22 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
 .tsb-pop-item span {
   flex: 1;
   min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.35;
 }
 .tsb-pop-item .nb {
   flex: none;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   border-radius: 4px;
   background: var(--no, #DC2626);
   color: #fff;
   font-family: "JetBrains Mono", monospace;
-  font-size: 9.5px;
-  font-weight: 700;
-  line-height: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 19px;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -2811,7 +3043,7 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
   }
   #nav.tsb .tsb-grp-btn {
     min-height: 44px !important;
-    font-size: calc(max(13.5px, var(--tsb-fs, 13.5px)) * var(--font-scale, 1)) !important;
+    font-size: calc(max(14px, var(--tsb-fs, 14px)) * var(--font-scale, 1)) !important;
     padding: 8px 10px !important;
     gap: 10px !important;
     flex-direction: row !important;
@@ -2826,7 +3058,7 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
   }
   #nav.tsb .tsb-item {
     min-height: 44px !important;
-    font-size: calc(max(13px, var(--tsb-fs, 13px)) * var(--font-scale, 1)) !important;
+    font-size: calc(max(14px, var(--tsb-fs, 14px)) * var(--font-scale, 1)) !important;
     padding: 8px 10px !important;
     gap: 10px !important;
     flex-direction: row !important;
@@ -2848,7 +3080,7 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
     min-height: 44px !important;
     padding: 8px 10px !important;
     gap: 10px !important;
-    font-size: calc(max(13px, var(--tsb-fs, 13px)) * var(--font-scale, 1)) !important;
+    font-size: calc(max(14px, var(--tsb-fs, 14px)) * var(--font-scale, 1)) !important;
     border-radius: 8px !important;
   }
   #nav.tsb .tsb-help-btn {
@@ -2893,9 +3125,9 @@ html:is([data-sbd="bottom"], [data-sbd="top"]) #nav.tsb .tsb-pwa-btn {
     align-items: center;
     justify-content: center;
     gap: 3px;
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 600;
-    line-height: 1.1;
+    line-height: 1.15;
     cursor: pointer;
     position: relative;
     transition: background-color .14s ease, color .14s ease, transform .12s ease;
@@ -3310,7 +3542,7 @@ html[data-st-ra="1"] .stk-live-box {
           (brGrain ? '<strong' + (!brSub ? ' style="line-height:1.3"' : "") + '><span class="br-grain">' + escH(brGrain) + '</span></strong>' : "") +
           (brSub ? '<small><span class="br-sub">' + escH(brSub) + '</span></small>' : "") +
         '</div>' +
-        '<button type="button" class="tsb-col-btn" id="tsb-collapse" aria-label="' + (collapsed ? "Déplier le menu" : "Réduire le menu") + '" title="' + (collapsed ? "Déplier le menu" : "Réduire le menu") + '" aria-expanded="' + String(!collapsed) + '">' +
+        '<button type="button" class="tsb-col-btn" id="tsb-collapse" aria-label="' + (collapsed ? "Déplier le menu" : "Réduire le menu") + '" data-ui-title="' + (collapsed ? "Déplier le menu" : "Réduire le menu") + '" aria-expanded="' + String(!collapsed) + '">' +
           iconSvg("col", "") +
         '</button>' +
         '<button type="button" class="tsb-drawer-close" id="tsb-drawer-close" aria-label="Fermer le menu">' +
@@ -3330,7 +3562,7 @@ html[data-st-ra="1"] .stk-live-box {
           : 'data-tsb-act="' + escH(it.action || "") + '" aria-selected="false"';
         return (
           '<li class="tsb-item-row">' +
-            '<button type="button" class="tsb-item' + (act ? " is-active" : "") + '" ' + attrs + ' aria-label="' + escH(it.label) + '" title="' + escH(it.label) + '">' +
+            '<button type="button" class="tsb-item' + (act ? " is-active" : "") + '" ' + attrs + ' aria-label="' + escH(it.label) + '" data-ui-title="' + escH(it.label) + '">' +
               iconSvg(it.icon, "ni") +
               '<span>' + escH(it.label) + '</span>' +
             '</button>' +
@@ -3340,7 +3572,7 @@ html[data-st-ra="1"] .stk-live-box {
 
       return (
         '<section class="tsb-grp' + (isOpen ? " is-open" : "") + (hasActive ? " has-active" : "") + '" data-tsb-group="' + escH(g.id) + '">' +
-          '<button type="button" class="tsb-grp-btn" data-tsb-grp="' + escH(g.id) + '" aria-expanded="' + String(isOpen) + '" aria-controls="' + subId + '" aria-label="' + escH(g.label) + '" title="' + escH(g.label) + '">' +
+          '<button type="button" class="tsb-grp-btn" data-tsb-grp="' + escH(g.id) + '" aria-expanded="' + String(isOpen) + '" aria-controls="' + subId + '" aria-label="' + escH(g.label) + '" data-ui-title="' + escH(g.label) + '">' +
             iconSvg(g.icon, "tsb-grp-ic") +
             '<span class="tsb-grp-lbl">' + escH(g.label) + '</span>' +
             (g.id === "admin" ? '<b class="tsb-grp-nb" hidden></b>' : g.id === "stocks" ? '<b class="tsb-grp-nb tsb-stk-nb" hidden></b>' : "") +
@@ -3369,7 +3601,7 @@ html[data-st-ra="1"] .stk-live-box {
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>' +
           '<span>Installer l’application</span>' +
         '</button>' +
-        '<button type="button" class="tsb-foot-tog" id="tsb-foot-tog" data-sync-tone="' + escH(syncTone) + '" data-net="' + (syncState.online ? "online" : "offline") + '" data-sync="' + (syncTone === "no" ? "err" : "ok") + '" aria-expanded="' + String(footOpen) + '" aria-controls="tsb-foot-panel" aria-label="' + escH(footTogLbl) + '" title="' + escH(syncState.label + " · " + syncDetail) + '">' +
+        '<button type="button" class="tsb-foot-tog" id="tsb-foot-tog" data-sync-tone="' + escH(syncTone) + '" data-net="' + (syncState.online ? "online" : "offline") + '" data-sync="' + (syncTone === "no" ? "err" : "ok") + '" aria-expanded="' + String(footOpen) + '" aria-controls="tsb-foot-panel" aria-label="' + escH(footTogLbl) + '" data-ui-title="' + escH(syncState.label + " · " + syncDetail) + '">' +
           '<i class="tsb-sync-dot" aria-hidden="true"></i>' +
           '<span class="tsb-foot-tog-lbl">Synchro &amp; aide</span>' +
           iconSvg("chev", "tsb-foot-chev") +
@@ -3392,17 +3624,17 @@ html[data-st-ra="1"] .stk-live-box {
                 '</div>' +
               '</div>' +
               '<div class="tsb-help-acts">' +
-                '<button type="button" class="tsb-help-btn" data-tsb-help="m" title="Manuel">' + iconSvg("book", "") + '<span>Manuel</span></button>' +
-                '<button type="button" class="tsb-help-btn" data-tsb-help="g" title="Glossaire">' + iconSvg("help", "") + '<span>Glossaire</span></button>' +
+                '<button type="button" class="tsb-help-btn" data-tsb-help="m" data-ui-title="Manuel">' + iconSvg("book", "") + '<span>Manuel</span></button>' +
+                '<button type="button" class="tsb-help-btn" data-tsb-help="g" data-ui-title="Glossaire">' + iconSvg("help", "") + '<span>Glossaire</span></button>' +
               '</div>' +
-              '<button type="button" class="tsb-help-btn is-full" data-onboard-open="1" data-ui-help="onboard_guide" title="Guide interactif">' + iconSvg("grpDash", "") + '<span>Guide interactif</span></button>' +
+              '<button type="button" class="tsb-help-btn is-full" data-onboard-open="1" data-ui-help="onboard_guide" data-ui-title="Guide interactif">' + iconSvg("grpDash", "") + '<span>Guide interactif</span></button>' +
             '</div>' +
           '</div>' +
         '</div>' +
-        '<button type="button" class="tsb-sync-rail" id="tsb-sync-rail" data-sync-open="1" data-sync-tone="' + escH(syncTone) + '" data-net="' + (syncState.online ? "online" : "offline") + '" data-sync="' + (syncTone === "no" ? "err" : "ok") + '" data-ui-help="sync_status" aria-label="' + escH(syncState.label + " · " + syncDetail) + '" title="' + escH(syncState.label + " · " + syncDetail) + '">' +
+        '<button type="button" class="tsb-sync-rail" id="tsb-sync-rail" data-sync-open="1" data-sync-tone="' + escH(syncTone) + '" data-net="' + (syncState.online ? "online" : "offline") + '" data-sync="' + (syncTone === "no" ? "err" : "ok") + '" data-ui-help="sync_status" aria-label="' + escH(syncState.label + " · " + syncDetail) + '" data-ui-title="' + escH(syncState.label + " · " + syncDetail) + '">' +
           '<i class="tsb-sync-dot" aria-hidden="true"></i>' +
         '</button>' +
-        '<button type="button" class="tsb-help-rail-btn" id="tsb-help-rail" aria-label="Besoin d’aide ?" title="Besoin d’aide ?">' +
+        '<button type="button" class="tsb-help-rail-btn" id="tsb-help-rail" aria-label="Besoin d’aide ?" data-ui-title="Besoin d’aide ?">' +
           iconSvg("help", "") +
         '</button>' +
       '</div>';
@@ -3515,7 +3747,7 @@ html[data-st-ra="1"] .stk-live-box {
           badge = '<b class="nb" data-bdg-cat="menus" data-bdg-mode="' + (bf.isDot ? "dot" : "count") + '" data-bdg-zero="' + (c === 0 ? "1" : "0") + '" aria-label="' + escH(bf.aria) + '">' + (bf.isDot ? "" : escH(bf.text)) + '</b>';
         }
       }
-      return '<button type="button" class="tsb-pop-item' + (act ? " is-active" : "") + '" role="menuitem" title="' + escH(it.label) + '" ' + attrs + '>' + iconSvg(it.icon, "ni") + '<span>' + escH(it.label) + '</span>' + badge + '</button>';
+      return '<button type="button" class="tsb-pop-item' + (act ? " is-active" : "") + '" role="menuitem" data-ui-title="' + escH(it.label) + '" ' + attrs + '>' + iconSvg(it.icon, "ni") + '<span>' + escH(it.label) + '</span>' + badge + '</button>';
     }).join("");
     openPop(anchor, g.label, rows);
   }
@@ -3545,7 +3777,8 @@ html[data-st-ra="1"] .stk-live-box {
       colBtn.setAttribute("aria-expanded", String(!collapsed));
       const lbl = collapsed ? "Déplier le menu" : "Réduire le menu";
       colBtn.setAttribute("aria-label", lbl);
-      colBtn.title = lbl;
+      colBtn.setAttribute("data-ui-title", lbl);
+      colBtn.removeAttribute("title");
       if (typeof window.__stApply === "function") window.__stApply();
       setTimeout(() => window.dispatchEvent(new Event("nv-update")), 240);
       return;
@@ -3877,7 +4110,7 @@ cr:18,cb:1,cbc:"",bst:"solid",sh:"def",shc:"#0f173c",sho:20,cbg:"",cbt:false,
 lst:"normal",lgap:0,lpad:6,lsep:true,lsepc:"",lbul:"none",lsz:"linked",lszv:100,
 hdshs:40,sbshs:40,shb:18,tbd:"normal",tbfs:100,tbpy:14,tbpx:14,tbrh:0,tbbr:true,tbbc:false,tbzb:"",tbhv:"",tbsl:"",tbhd:true,tbcw:"auto",tbal:"auto",tbtr:"none",tbtw:24,tbpg:true,tbn:0,vw_mode:"list",
 den:"normal",dsp:16,dgap:14,cp:16,dbp:9,dfld:10,sbd:"classic",sbs:"grouped",prv:false,sbbh:54,sbbw:100,sbbf:10.5,sbpos:"left",sbw:760,sblw:68,sbgw:210,sblw_cust:false,sblab:"never",sbbg:"",sbfg:"",sbact:"",sbhov:"",sbr:24,sbbd:false,sbsh:false,sbfl:false,sbm:"bottom",hdd:"top",hds:"text",hdw:400,hdlw:64,hdlab:"always",hdact:"",hdhov:"",hdr:13,hdbd:false,hdsh:false,hdfl:false,hdm:"bar",nvp:"float",nva:"left",nvm:3,nvl:"no",nvc:"",nvc2:"",nvgrad:135,nvbgm:"solid",nvbgo:100,nvcbgm:"auto",nvbg:"",nvbg2:"",nvbg_ang:135,nvcbg_o:100,nvblur:0,nvsat:140,nvbg_pat:"none",nvbds:"auto",nvbd:"",nvbdw:1,nvbdo:100,nvrad:24,nvpad:4,nvgap:6,nvsh:"def",nvshc:"",nvsho:24,nvshb:20,nvo:100,nvfs:13,nvfw:"700",nvfg:"",nvac:"",nvhv:"",nvall:false,nvallc:"",nvallfg:"",nvh:30,nvw:30,nvst:"classic",nvx:false,nvic:"chevron",gfv:true,ordfv:true,gft:true,gfcl:false,gfsz:100,gfp:"left",win:{x:null,y:null,w:760,h:680,open:false},themes:[],
-hh:44,nh:56,hbg:"",hfg:"",nbg:"",nfg:"",hop:100,hpos:"sticky",hsh:false,hrad:0,hdop:100,sbop:100,hdfs:100,sbfs:12,hdbs:32,sbbs:32,hdis:16,sbis:20,hdpos:"sticky",sbps:"fixed",hdshm:"theme",hdshc:"",sbshm:"theme",sbshc:"",
+hh:44,nh:56,hbg:"",hfg:"",nbg:"",nfg:"",hop:100,hpos:"sticky",hsh:false,hrad:0,hdop:100,sbop:100,hdfs:100,sbfs:14,hdbs:32,sbbs:32,hdis:16,sbis:20,hdpos:"sticky",sbps:"fixed",hdshm:"theme",hdshc:"",sbshm:"theme",sbshc:"",
 cm:"normal",ct:100,tc:"",t2:"",bgc:"",lk:"",lkv:"",fcw:2.5,fcc:"",ra:false,
 bz:18,bbg:"",bfg:"",br:50,bpos:"tr",nst:"std",cok:"",cwa:"",cno:"",cin:"",nan:"normal",
 lang:"fr",dfmt:"dmy",tfmt:"24",nfmt:"fr",cur:"Ar",cpos:"after",cdec:0,cths:" ",cds:",",
@@ -5143,7 +5376,7 @@ fab:()=>{
   const confBanner=conflicts.length?`<div class="st-fb-conflict" role="status" aria-live="polite"><strong>Empilement automatique actif</strong> : ${conflicts.map(([pos,arr])=>`${arr.map(x=>x.name).join(" + ")} partagent le coin « ${cornerNames[pos]||pos} » — espacés automatiquement de 10 px pour éviter tout chevauchement.`).join(" ")}</div>`:"";
   return`<div class="st-pv"><span class="st-ttl">${T("Vue d’ensemble des éléments flottants")} (${active.length}/3 actifs)</span>${confBanner}<div class="st-fab-stage st-fab-stage-lg" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(window.__brandLabel?window.__brandLabel():"Gros Grains")}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${qHtml}${oHtml}${dHtml}</div></div>`
 },
-tip:()=>{const tc=window.__getTooltipCfg?window.__getTooltipCfg():{on:true,disp:"icon",delay:110,dur:0,anim:"fade",pos:"auto",fs:12.5,mw:350,detail:"detailed"};const fc=window.__getFloatingBtnsCfg?window.__getFloatingBtnsCfg().omc:{on:true,disp:"icon",lbl:"Calculateur de marge",pos:"br",drag:false,st:"surface",ic:"calc",sz:42,o:100,badge:true,pages:["ord","mt"]};const posLbl={auto:"Automatique",top:"Haut",bottom:"Bas",left:"Gauche",right:"Droite"}[tc.pos]||"Automatique";const animLbl={none:"Aucune",fade:"Fondu",slide:"Glissement"}[tc.anim]||"Fondu";const durLbl=tc.dur>0?(Math.round(tc.dur/100)/10).toLocaleString("fr-FR")+" s":"Tant que survolé/actif";const icO={calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>',percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 0-2 2z"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5"/><circle cx="16.5" cy="14" r="1"/>'};const cornerPos=(pos)=>{if(pos==="free")return"left:50%;top:50%;transform:translate(-50%,-50%)";return(pos[0]==="t"?"top:10px":"bottom:10px")+";"+(pos[1]==="l"?"left:10px":"right:10px")};const oTxt=fc.disp==="icon_text"?`<span>${esc(fc.lbl)}</span>`:fc.disp==="icon_net"?`<span>+185 000 Ar</span>`:"";const tipCard=tc.on?`<div class="app-tip app-tip-card st-tip-pvcard" data-anim="${esc(tc.anim)}"><div class="app-tip-hd"><strong>${esc(T("Poids net disponible"))}</strong><span class="app-tip-badge">${esc(T(tc.detail==="short"?"Court":"Détaillé"))}</span></div><p class="app-tip-desc">${esc(T("Poids utilisable après déduction de la freinte et des pertes."))}</p>${tc.detail==="detailed"?`<div class="app-tip-box"><div class="app-tip-k">${esc(T("Formule"))}</div><div class="app-tip-v">${esc("max(0, Poids reçu − Freinte − Pertes)")}</div></div><div class="app-tip-box"><div class="app-tip-k">${esc(T("Exemple"))}</div><div class="app-tip-v">${esc("6 800 − 200 − 100 = 6 500 kg")}</div></div>`:""}</div>`:`<div class="st-tip-offnote">${esc(T("Toutes les infobulles sont désactivées."))}</div>`;const dotPv=tc.on?`<button type="button" class="ui-help-dot" data-tip-pv-test="1" data-help-lbl="${esc(T("Aide"))}" aria-label="${esc(T("Tester l’infobulle"))}">?</button>`:`<span class="st-tip-mutedpill">${esc(T("Masquée"))}</span>`;const omcPv=fc.on?`<span class="st-fab-pvbtn is-omc st-${esc(fc.st)}${oTxt?" has-txt":""}" style="${cornerPos(fc.pos)};border-radius:var(--omc-btn-r,11px);opacity:var(--omc-btn-o,1);width:${oTxt?"auto":Math.round(fc.sz*0.72)+"px"};height:${Math.round(fc.sz*0.72)}px"><svg style="width:${Math.round(fc.sz*0.34)}px;height:${Math.round(fc.sz*0.34)}px" viewBox="0 0 24 24" aria-hidden="true">${icO[fc.ic]||icO.calc}</svg>${oTxt}${fc.badge?'<i class="omc-pv-dot" aria-hidden="true"></i>':""}</span>${fc.disp==="icon"?`<span class="st-tip-hoverhint" style="${fc.pos[0]==="t"?"top:48px":"bottom:48px"};${fc.pos[1]==="l"?"left:10px":"right:10px"}">${esc(T("Calculateur de marge"))}</span>`:""}`:`<span class="st-tip-stageoff">${esc(T("Bouton masqué"))}</span>`;const pageCount=Array.isArray(fc.pages)?fc.pages.length:0;const pageSummary=fc.scope==="all"?T("Toutes les pages"):pageCount+" "+(pageCount>1?T("pages sélectionnées"):T("page sélectionnée"));return`<div class="st-tip-pvg"><div class="st-pv"><span class="st-ttl">${T("Aperçu des infobulles")}</span><div class="st-mini st-tip-pvbox"><div class="st-tip-pvbar"><span>${esc(T("Poids net disponible"))}</span>${dotPv}<button type="button" class="btn g s" data-tip-pv-test="1"${tc.on?"":' disabled aria-disabled="true"'}>${esc(T("Tester"))}</button></div><div class="st-tip-meta"><span>${esc(posLbl)}</span><span>${tc.delay} ms</span><span>${esc(durLbl)}</span><span>${esc(animLbl)}</span></div>${tipCard}</div></div><div class="st-pv"><span class="st-ttl">${T("Aperçu du calculateur de marge")}</span><div class="st-fab-stage st-tip-omcstage" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(pageSummary)}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${omcPv}</div><p class="st-nv-hint mut">${esc(fc.drag?T("Déplacement libre activé : glissez-déposez le bouton sur l’écran."):T("Maintenez ou survolez le bouton pour ouvrir l’infobulle « Calculateur de marge »."))}</p></div></div>`},
+tip:()=>{const tc=window.__getTooltipCfg?window.__getTooltipCfg():{on:true,disp:"icon",delay:110,dur:0,anim:"fade",pos:"auto",fs:12.5,mw:350,detail:"detailed"};const fc=window.__getFloatingBtnsCfg?window.__getFloatingBtnsCfg().omc:{on:true,disp:"icon",lbl:"Calculateur de marge",pos:"br",drag:false,st:"surface",ic:"calc",sz:42,o:100,badge:true,pages:["ord","mt"]};const posLbl={auto:"Automatique",top:"Haut",bottom:"Bas",left:"Gauche",right:"Droite"}[tc.pos]||"Automatique";const animLbl={none:"Aucune",fade:"Fondu",slide:"Glissement"}[tc.anim]||"Fondu";const durLbl=tc.dur>0?(Math.round(tc.dur/100)/10).toLocaleString("fr-FR")+" s":"Tant que survolé/actif";const icO={calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/>',percent:'<line x1="19" y1="5" x2="5" y2="19"/><circle cx="7" cy="7" r="2.2"/><circle cx="17" cy="17" r="2.2"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h14v4H5a2 2 0 0 0-2 2z"/><path d="M3 7v10a2 2 0 0 0 2 2h15V9H5"/><circle cx="16.5" cy="14" r="1"/>'};const cornerPos=(pos)=>{if(pos==="free")return"left:50%;top:50%;transform:translate(-50%,-50%)";return(pos[0]==="t"?"top:10px":"bottom:10px")+";"+(pos[1]==="l"?"left:10px":"right:10px")};const oTxt=fc.disp==="icon_text"?`<span>${esc(fc.lbl)}</span>`:fc.disp==="icon_net"?`<span>+185 000 Ar</span>`:"";const tipCard=tc.on?`<div class="app-tip app-tip-card st-tip-pvcard" data-anim="${esc(tc.anim)}"><div class="app-tip-hd"><strong>${esc(T("Poids net disponible"))}</strong><span class="app-tip-badge">${esc(T(tc.detail==="short"?"Court":"Détaillé"))}</span></div><p class="app-tip-desc">${esc(T("Poids utilisable après déduction de la freinte et des pertes."))}</p>${tc.detail==="detailed"?`<div class="app-tip-box"><div class="app-tip-k">${esc(T("Formule"))}</div><div class="app-tip-v">${esc("max(0, Poids reçu − Freinte − Pertes)")}</div></div><div class="app-tip-box"><div class="app-tip-k">${esc(T("Exemple"))}</div><div class="app-tip-v">${esc("6 800 − 200 − 100 = 6 500 kg")}</div></div>`:""}</div>`:`<div class="st-tip-offnote">${esc(T("Toutes les infobulles sont désactivées."))}</div>`;const dotPv=tc.on?`<button type="button" class="ui-help-dot" data-tip-pv-test="1" data-help-lbl="${esc(T("Aide"))}" aria-label="${esc(T("Tester l’infobulle"))}">?</button>`:`<span class="st-tip-mutedpill">${esc(T("Masquée"))}</span>`;const omcPv=fc.on?`<span class="st-fab-pvbtn is-omc st-${esc(fc.st)}${oTxt?" has-txt":""}" style="${cornerPos(fc.pos)};border-radius:var(--omc-btn-r,11px);opacity:var(--omc-btn-o,1);width:${oTxt?"auto":Math.round(fc.sz*0.72)+"px"};height:${Math.round(fc.sz*0.72)}px"><svg style="width:${Math.round(fc.sz*0.34)}px;height:${Math.round(fc.sz*0.34)}px" viewBox="0 0 24 24" aria-hidden="true">${icO[fc.ic]||icO.calc}</svg>${oTxt}${fc.badge?'<i class="omc-pv-dot" aria-hidden="true"></i>':""}</span>${fc.disp==="icon"?`<span class="st-tip-hoverhint" style="${fc.pos[0]==="t"?"top:48px":"bottom:48px"};${fc.pos[1]==="l"?"left:10px":"right:10px"}">${esc(T("Calculateur de marge"))}</span>`:""}`:`<span class="st-tip-stageoff">${esc(T("Bouton masqué"))}</span>`;const pageCount=Array.isArray(fc.pages)?fc.pages.length:0;const pageSummary=fc.scope==="all"?T("Toutes les pages"):pageCount+" "+(pageCount>1?T("pages sélectionnées"):T("page sélectionnée"));return`<div class="st-tip-pvg"><div class="st-pv"><span class="st-ttl">${T("Aperçu des infobulles")}</span><div class="st-mini st-tip-pvbox"><div class="st-tip-pvbar"><span>${esc(T("Poids net disponible"))}</span>${dotPv}<button type="button" class="btn g s" data-tip-pv-test="1"${tc.on?"":' disabled aria-disabled="true"'}>${esc(T("Tester"))}</button></div><div class="st-tip-meta"><span>${esc(posLbl)}</span><span>${tc.delay} ms</span><span>${esc(durLbl)}</span><span>${esc(animLbl)}</span></div>${tipCard}</div></div><div class="st-pv"><span class="st-ttl">${T("Aperçu du calculateur de marge")}</span><div class="st-fab-stage st-tip-omcstage" aria-hidden="true"><div class="st-fab-hdr"><span>${esc(pageSummary)}</span><i></i></div><div class="st-fab-grid"><i></i><i></i></div>${omcPv}</div><p class="st-nv-hint mut">${esc(fc.drag?T("Déplacement libre activé : glissez-déposez le bouton sur l’écran."):T("Cliquez sur le bouton pour ouvrir l’infobulle « Calculateur de marge »."))}</p></div></div>`},
 bk:()=>pv("Aperçu de l’arrière-plan",bkMini()),
 ap:()=>pv("Aperçu des couleurs",`<div class="st-row"><button type="button" class="btn s" tabindex="-1">${T("Bouton")}</button><a href="#" tabindex="-1">${T("Lien")}</a><span class="st-badge">3</span><span class="st-dot" style="background:var(--ac)"></span></div><div class="st-prog"><i></i></div>`),
 ty:()=>pv("Aperçu de la typographie",`<h4 style="margin:0 0 4px">${T("Titre d’exemple")}</h4><p style="margin:0 0 8px">${T("Ceci est un paragraphe d’exemple pour juger la lisibilité du texte.")}</p><button type="button" class="btn s" tabindex="-1">${T("Bouton")}</button>`),
@@ -5161,7 +5394,7 @@ Object.assign(TR,{"Plein écran":["Sehatra feno","Full screen"],"Quitter le plei
 Object.assign(TR,{"Background":["Fototra","Background"],"Halos de couleur et comportement de l’arrière-plan.":["Hazavana misy loko sy fiasan’ny fototra.","Color glows and background behavior."],"Afficher les halos de couleur":["Aseho ny hazavana misy loko","Show color glows"],"Arrière-plan fixe lors du défilement":["Fototra raikitra rehefa mihodina","Fixed background while scrolling"],"Halo 1 (haut-droite)":["Hazavana 1 (ambony havanana)","Glow 1 (top right)"],"Halo 2 (bas-gauche)":["Hazavana 2 (ambany havia)","Glow 2 (bottom left)"],"Couleur du halo":["Lokon’ny hazavana","Glow color"],"Intensité":["Hatanjahana","Intensity"],"Position horizontale":["Toerana marindrano","Horizontal position"],"Position verticale":["Toerana mitsangana","Vertical position"],"Largeur du halo":["Sakan’ny hazavana","Glow width"],"Hauteur du halo":["Haavon’ny hazavana","Glow height"],"Étendue du dégradé":["Fanitarana ny dégradé","Gradient spread"],"Aperçu de l’arrière-plan":["Topimaso ny fototra","Background preview"],"Rétablir l’arrière-plan par défaut":["Averina ny fototra tany am-boalohany","Restore default background"]});
 Object.assign(TR,{"Logo et marque":["Logo sy marika","Logo and brand"],"Personnalisez le logo, la marque et l’intitulé.":["Amboary ny logo, ny marika ary ny lohateny kely.","Customize the logo, brand and subtitle."],"Aperçu du logo et de la marque":["Topimaso ny logo sy ny marika","Logo and brand preview"],"Logo":["Logo","Logo"],"Afficher le logo":["Aseho ny logo","Show logo"],"Afficher aussi le logo dans l’en-tête":["Aseho eo amin’ny loha-pejy koa ny logo","Also show logo in header"],"Icône ou image du logo":["Sary na logo","Logo icon or image"],"Image personnalisée du logo":["Sary manokana ho an’ny logo","Custom logo image"],"Choisir une image":["Hisafidy sary","Choose image"],"Supprimer l’image":["Fafao ny sary","Remove image"],"Couleur de fond du logo":["Lokon’ny fototry ny logo","Logo background color"],"Couleur de l’icône du logo":["Lokon’ny sary ao anatin’ny logo","Logo icon color"],"Taille du logo":["Haben’ny logo","Logo size"],"Rayon des coins du logo":["Fiolahan’ny zoron’ny logo","Logo corner radius"],"Marque":["Marika","Brand"],"Afficher la marque":["Aseho ny marika","Show brand"],"Intitulé":["Lohateny kely","Subtitle"],"Afficher l’intitulé":["Aseho ny lohateny kely","Show subtitle"],"Couleur de l’intitulé":["Lokon’ny lohateny kely","Subtitle color"],"Taille de l’intitulé":["Haben’ny lohateny kely","Subtitle size"],"Graisse de l’intitulé":["Hatevin’ny lohateny kely","Subtitle weight"],"Intitulé dans le header":["Lohateny kely ao amin’ny loha-pejy","Header subtitle"],"Affichage du titre dans le header":["Fampisehoana ny lohateny ao amin’ny loha-pejy","Header title visibility"],"Automatique (mobile et avec logo d’en-tête)":["Ho azy (finday sy miaraka amin’ny logo)","Automatic (mobile & with header logo)"],"Toujours afficher dans le header":["Aseho foana ao amin’ny loha-pejy","Always show in header"],"Masquer dans le header":["Afeno ao amin’ny loha-pejy","Hide in header"],"Position de l’intitulé dans le header":["Toeran’ny lohateny kely ao amin’ny loha-pejy","Position in header"],"À côté de la marque":["Eo anilan’ny marika","Next to brand"],"Avant la marque":["Alohan’ny marika","Before brand"],"Sous la marque":["Eo ambanin’ny marika","Below brand"],"Afficher uniquement l’intitulé":["Lohateny kely ihany no aseho","Show subtitle only"],"Masquer l’intitulé dans le header":["Afeno ny lohateny kely ao amin’ny loha-pejy","Hide subtitle in header"],"Intitulé spécifique au header (optionnel)":["Lohateny kely manokana ho an’ny loha-pejy (tsy voatery)","Header-specific subtitle (optional)"],"Séparateur avec la marque":["Mpanasaraka amin’ny marika","Separator with brand"],"Tiret ( — )":["Tsipika ( — )","Dash ( — )"],"Point médian ( · )":["Teboka afovoany ( · )","Middle dot ( · )"],"Barre verticale ( | )":["Tsipika mijoro ( | )","Vertical bar ( | )"],"Puce ( • )":["Teboka ( • )","Bullet ( • )"],"Deux-points ( : )":["Teboka roa ( : )","Colon ( : )"],"Espace simple":["Elanelana tsotra","Single space"],"Style de l’intitulé":["Endriky ny lohateny kely","Subtitle style"],"Texte simple":["Soratra tsotra","Plain text"],"Étiquette discrète":["Marika malefaka","Subtle tag"],"Étiquette colorée":["Marika misy loko","Accent tag"],"Couleur de fond de l’intitulé":["Lokon’ny fototry ny lohateny kely","Subtitle background color"],"Rayon des coins de l’étiquette":["Fiolahan’ny zoron’ny marika","Tag corner radius"],"Casse du texte":["Endrika litera","Text case"],"Majuscules":["Litera lehibe","Uppercase"],"Capitale initiale":["Litera voalohany lehibe","Capitalize"],"Italique":["Mandry","Italic"],"Opacité de l’intitulé":["Fahamaintsin’ny lohateny kely","Subtitle opacity"],"Sous-titre du header":["Zana-lohateny ao amin’ny loha-pejy","Header tagline"],"Afficher le sous-titre descriptif":["Aseho ny zana-lohateny fanazavana","Show descriptive tagline"],"Sous-titre affiché":["Zana-lohateny aseho","Displayed tagline"],"Couleur du sous-titre":["Lokon’ny zana-lohateny","Tagline color"],"Taille du sous-titre":["Haben’ny zana-lohateny","Tagline size"],"Aucun texte affiché":["Tsy misy soratra aseho","No text displayed"],"Réinitialiser le logo et la marque":["Averina amin’ny teo aloha ny logo sy ny marika","Reset logo and brand"]});
 Object.assign(TR,{"Taille du logo (px)":["Haben’ny logo (px)","Logo size (px)"],"Annuler":["Foano","Cancel"],"Confirmer ?":["Hamafisina ?","Confirm?"],"Chargement du logo…":["Mampiditra ny logo…","Loading logo…"],"Traitement d’image indisponible.":["Tsy afaka manamboatra sary.","Image processing unavailable."],"Image non prise en charge.":["Sary tsy ekena.","Unsupported image."],"Sélectionnez un fichier image valide.":["Misafidiana sary manan-kery.","Select a valid image file."],"Impossible de lire le fichier.":["Tsy afaka mamaky ny rakitra.","Unable to read file."],"Image vide.":["Sary foana.","Empty image."],"Erreur de traitement.":["Hadisoana teo am-panodinana.","Processing error."],"Impossible d’enregistrer cette image.":["Tsy afaka mitahiry io sary io.","Unable to save this image."],"Logo enregistré.":["Voatahiry ny logo.","Logo saved."],"Image supprimée.":["Voafafa ny sary.","Image removed."],"Thème supprimé.":["Voafafa ny lohahevitra.","Theme deleted."],"Thème renommé.":["Voaray ny anarana vaovao.","Theme renamed."],"Thème appliqué.":["Ampiharina ny lohahevitra.","Theme applied."],"Thème enregistré dans « Mes thèmes ».":["Voatahiry ao amin’ny « Ny lohahevitra nataoko ».","Theme saved to « My themes »."],"Préférences enregistrées.":["Voatahiry ny fanamboarana.","Preferences saved."],"Modifications enregistrées (ce thème existe déjà dans « Mes thèmes »).":["Voatahiry ny fanovana (efa ao amin’ny « Ny lohahevitra nataoko » io lohahevitra io).","Changes saved (this theme already exists in « My themes »)."],"Modifications annulées.":["Nofoanana ny fanovana.","Changes discarded."],"Paramètres réinitialisés par défaut.":["Naverina tamin’ny teo aloha ny fanamboarana.","Settings reset to defaults."],"Séparateurs ajustés pour éviter les doublons.":["Nahitsy ny mpanasaraka mba tsy hitovy.","Separators adjusted to avoid duplicates."],"Impossible d’enregistrer les préférences (stockage plein).":["Tsy afaka mitahiry ny fanamboarana (feno ny fitahirizana).","Unable to save preferences (storage full)."],"Cliquez à nouveau pour réinitialiser tous les paramètres.":["Tsindrio indray raha hamerina ny fanamboarana rehetra.","Click again to confirm full reset."],"Cliquez à nouveau sur Supprimer pour confirmer la suppression.":["Tsindrio indray raha hamafa ny lohahevitra.","Click Delete again to confirm removal."],"Couleurs réinitialisées par défaut.":["Naverina ny loko tany am-boalohany.","Default colors restored."],"Position du bouton réinitialisée.":["Naverina ny toeran’ny bokotra.","Button position reset."],"Arrière-plan réinitialisé.":["Naverina ny fototra.","Background reset."],"Logo et marque réinitialisés.":["Naverina ny logo sy ny marika.","Logo and brand reset."],"Conteneur du bouton réinitialisé.":["Naverina ny fototry ny bokotra.","Button container reset."],"Barre d’actions":["Baran’ny hetsika","Action bar"],"Activation et position":["Fampandehanana sy toerana","Activation and position"],"Activer la barre d’actions":["Ampandehano ny baran’ny hetsika","Enable action bar"],"Position de la barre":["Toeran’ny bara","Bar position"],"Typographie des boutons":["Soratry ny bokotra","Button typography"],"Police des boutons":["Karazan-tsoratry ny bokotra","Button font"],"Fond du conteneur des boutons":["Fototry ny boaty misy bokotra","Button container background"],"Couleur de fond du conteneur":["Lokon’ny fototry ny boaty","Container background color"],"Transparence du fond":["Fangaraharan’ny fototra","Background transparency"],"Flou d’arrière-plan (blur)":["Fanalefahana ny fototra (blur)","Background blur"],"Réinitialiser la barre d’actions":["Averina ny baran’ny hetsika","Reset action bar"],"Barre d’actions réinitialisée.":["Naverina ny baran’ny hetsika.","Action bar reset."],"Aperçu de la barre d’actions":["Topimaso ny baran’ny hetsika","Action bar preview"],"Détail · Riz":["Antsipiriany · Vary","Detail · Rice"],"Barre d’actions désactivée : les panneaux s’ouvrent en fenêtres flottantes.":["Tsy mandeha ny baran’ny hetsika : misokatra ho varavarankely mitsingevana ny takelaka.","Action bar disabled: panels open as floating windows."],"Boutons flottants":["Bokotra mitsingevana","Floating buttons"],"Aperçu des boutons flottants":["Topimaso ny bokotra mitsingevana","Floating buttons preview"],"Réinitialiser le bouton rapide":["Avereno ny bokotra haingana","Reset quick button"],"Réinitialiser le bouton Calculateur marge":["Avereno ny bokotra Kajy tombony","Reset Margin Calculator button"],"Bouton rapide réinitialisé.":["Naverina ny bokotra haingana.","Quick button reset."],"Bouton Calculateur marge réinitialisé.":["Naverina ny bokotra Kajy tombony.","Margin Calculator button reset."],"Réinitialisation et restauration":["Famerenana sy famerenana tahiry","Reset and restore"],"Réinitialiser le site":["Avereno amin’ny zero ny tranokala","Reset site"],"Restaurer":["Avereno","Restore"],"Aucun point de restauration disponible.":["Tsy misy teboka famerenana azo ampiasaina.","No restore point available."],"Dernier point de restauration":["Teboka famerenana farany","Latest restore point"]});
-Object.assign(TR,{"Infobulles et calculateur de marge":["Fanazavana sy kajy tombony","Tooltips and margin calculator"],"Infobulles (tooltips)":["Fanazavana (tooltips)","Tooltips"],"Activer toutes les infobulles":["Ampandehano ny fanazavana rehetra","Enable all tooltips"],"Icône seule (titre au survol, focus ou tap)":["Kisary ihany (lohateny rehefa lalovana, focus na tap)","Icon only (title on hover, focus or tap)"],"Icône avec texte (? Aide)":["Kisary sy soratra (? Fanampiana)","Icon with text (? Help)"],"Délai d’apparition":["Fotoana fiandrasana","Appearance delay"],"Durée d’affichage (0 = tant que survolé/actif)":["Faharetan’ny fisehoana (0 = mandra-piala)","Display duration (0 = while hovered/active)"],"Aucune":["Tsy misy","None"],"Fondu":["Fanjary malefaka","Fade"],"Glissement":["Fikosohana","Slide"],"Position préférée":["Toerana tiana","Preferred position"],"Automatique":["Ho azy","Auto"],"Haut":["Ambony","Top"],"Bas":["Ambany","Bottom"],"Gauche":["Havia","Left"],"Droite":["Havanana","Right"],"Largeur maximale":["Sakany farany ambony","Max width"],"Niveau de détail":["Haavon’ny antsipiriany","Detail level"],"Court (résumé rapide)":["Fohy (famintinana haingana)","Short (quick summary)"],"Détaillé (formule, exemple et règle)":["Amin’ny antsipiriany (raikipohy, ohatra sy fitsipika)","Detailed (formula, example and rule)"],"Réinitialiser les infobulles":["Avereno ny fanazavana","Reset tooltips"],"Infobulles réinitialisées.":["Naverina ny fanazavana.","Tooltips reset."],"Calculateur de marge flottant":["Kajy tombony mitsingevana","Floating margin calculator"],"Afficher le calculateur de marge flottant":["Aseho ny kajy tombony mitsingevana","Show floating margin calculator"],"Icône seule (titre « Calculateur de marge » au survol)":["Kisary ihany (lohateny « Kajy tombony » rehefa lalovana)","Icon only (« Margin calculator » title on hover)"],"Bouton avec texte":["Bokotra misy soratra","Button with text"],"Texte du bouton":["Soratry ny bokotra","Button text"],"Taille de l’icône et du bouton":["Haben’ny kisary sy bokotra","Icon and button size"],"Rendre déplaçable librement (glisser-déposer)":["Azo afindra malalaka (tarihina)","Make freely draggable (drag and drop)"],"Pages où afficher le bouton":["Pejy hanehoana ny bokotra","Pages where button appears"],"Opérations":["Asa","Operations"],"Toutes les pages":["Pejy rehetra","All pages"],"Aperçu des infobulles":["Topimaso ny fanazavana","Tooltips preview"],"Aperçu du calculateur de marge":["Topimaso ny kajy tombony","Margin calculator preview"],"Poids net disponible":["Lanja madio azo ampiasaina","Available net weight"],"Tester":["Andramo","Test"],"Tester l’infobulle":["Andramo ny fanazavana","Test tooltip"],"Aide":["Fanampiana","Help"],"Masquée":["Nafenina","Hidden"],"Bouton masqué":["Bokotra nafenina","Button hidden"],"Toutes les infobulles sont désactivées.":["Najanona avokoa ny fanazavana rehetra.","All tooltips are disabled."],"Déplacement libre activé : glissez-déposez le bouton sur l’écran.":["Fandefasana malalaka mandeha : tariho eo amin’ny efijery ny bokotra.","Free drag enabled: drag and drop the button on screen."],"Maintenez ou survolez le bouton pour ouvrir l’infobulle « Calculateur de marge ».":["Tazony na lalovy ny bokotra hanokafana ny fanazavana « Kajy tombony ».","Hold or hover the button to open the « Margin calculator » tooltip."],"Calculateur de marge":["Kajy tombony","Margin calculator"],"Sélection de pages personnalisée":["Safidy pejy manokana","Custom page selection"],"pages sélectionnées":["pejy voafidy","selected pages"],"page sélectionnée":["pejy voafidy","selected page"],"Configurez le comportement, l’apparence et le niveau de détail des infobulles ainsi que l’affichage et la position du calculateur de marge flottant.":["Amboary ny fiasa, endrika ary antsipirian’ny fanazavana miaraka amin’ny kajy tombony mitsingevana.","Configure tooltip behavior, appearance and detail level as well as floating margin calculator visibility and position."],"Libre (déplaçable)":["Malalaka (azo afindra)","Free (draggable)"]});
+Object.assign(TR,{"Infobulles et calculateur de marge":["Fanazavana sy kajy tombony","Tooltips and margin calculator"],"Infobulles (tooltips)":["Fanazavana (tooltips)","Tooltips"],"Activer toutes les infobulles":["Ampandehano ny fanazavana rehetra","Enable all tooltips"],"Icône seule (titre au survol, focus ou tap)":["Kisary ihany (lohateny rehefa lalovana, focus na tap)","Icon only (title on hover, focus or tap)"],"Icône avec texte (? Aide)":["Kisary sy soratra (? Fanampiana)","Icon with text (? Help)"],"Délai d’apparition":["Fotoana fiandrasana","Appearance delay"],"Durée d’affichage (0 = tant que survolé/actif)":["Faharetan’ny fisehoana (0 = mandra-piala)","Display duration (0 = while hovered/active)"],"Aucune":["Tsy misy","None"],"Fondu":["Fanjary malefaka","Fade"],"Glissement":["Fikosohana","Slide"],"Position préférée":["Toerana tiana","Preferred position"],"Automatique":["Ho azy","Auto"],"Haut":["Ambony","Top"],"Bas":["Ambany","Bottom"],"Gauche":["Havia","Left"],"Droite":["Havanana","Right"],"Largeur maximale":["Sakany farany ambony","Max width"],"Niveau de détail":["Haavon’ny antsipiriany","Detail level"],"Court (résumé rapide)":["Fohy (famintinana haingana)","Short (quick summary)"],"Détaillé (formule, exemple et règle)":["Amin’ny antsipiriany (raikipohy, ohatra sy fitsipika)","Detailed (formula, example and rule)"],"Réinitialiser les infobulles":["Avereno ny fanazavana","Reset tooltips"],"Infobulles réinitialisées.":["Naverina ny fanazavana.","Tooltips reset."],"Calculateur de marge flottant":["Kajy tombony mitsingevana","Floating margin calculator"],"Afficher le calculateur de marge flottant":["Aseho ny kajy tombony mitsingevana","Show floating margin calculator"],"Icône seule (titre « Calculateur de marge » au survol)":["Kisary ihany (lohateny « Kajy tombony » rehefa lalovana)","Icon only (« Margin calculator » title on hover)"],"Bouton avec texte":["Bokotra misy soratra","Button with text"],"Texte du bouton":["Soratry ny bokotra","Button text"],"Taille de l’icône et du bouton":["Haben’ny kisary sy bokotra","Icon and button size"],"Rendre déplaçable librement (glisser-déposer)":["Azo afindra malalaka (tarihina)","Make freely draggable (drag and drop)"],"Pages où afficher le bouton":["Pejy hanehoana ny bokotra","Pages where button appears"],"Opérations":["Asa","Operations"],"Toutes les pages":["Pejy rehetra","All pages"],"Aperçu des infobulles":["Topimaso ny fanazavana","Tooltips preview"],"Aperçu du calculateur de marge":["Topimaso ny kajy tombony","Margin calculator preview"],"Poids net disponible":["Lanja madio azo ampiasaina","Available net weight"],"Tester":["Andramo","Test"],"Tester l’infobulle":["Andramo ny fanazavana","Test tooltip"],"Aide":["Fanampiana","Help"],"Masquée":["Nafenina","Hidden"],"Bouton masqué":["Bokotra nafenina","Button hidden"],"Toutes les infobulles sont désactivées.":["Najanona avokoa ny fanazavana rehetra.","All tooltips are disabled."],"Déplacement libre activé : glissez-déposez le bouton sur l’écran.":["Fandefasana malalaka mandeha : tariho eo amin’ny efijery ny bokotra.","Free drag enabled: drag and drop the button on screen."],"Cliquez sur le bouton pour ouvrir l’infobulle « Calculateur de marge ».":["Tsindrio ny bokotra hanokafana ny fanazavana « Kajy tombony ».","Click the button to open the « Margin calculator » tooltip."],"Maintenez ou survolez le bouton pour ouvrir l’infobulle « Calculateur de marge ».":["Tazony na lalovy ny bokotra hanokafana ny fanazavana « Kajy tombony ».","Hold or hover the button to open the « Margin calculator » tooltip."],"Calculateur de marge":["Kajy tombony","Margin calculator"],"Sélection de pages personnalisée":["Safidy pejy manokana","Custom page selection"],"pages sélectionnées":["pejy voafidy","selected pages"],"page sélectionnée":["pejy voafidy","selected page"],"Configurez le comportement, l’apparence et le niveau de détail des infobulles ainsi que l’affichage et la position du calculateur de marge flottant.":["Amboary ny fiasa, endrika ary antsipirian’ny fanazavana miaraka amin’ny kajy tombony mitsingevana.","Configure tooltip behavior, appearance and detail level as well as floating margin calculator visibility and position."],"Libre (déplaçable)":["Malalaka (azo afindra)","Free (draggable)"]});
 const TNAME="Mon thème",snapOf=src=>{const o={};Object.keys(D).forEach(k=>{if(k!="win"&&k!="themes"&&k!="prv")o[k]=src[k]});return o};
 let openSnap=null,stMsg={text:"",tone:""},stMsgTimer=0,rsArmed=false,rsTimer=0,delArm=null,delTimer=0,logoErr="";
 function setStStatus(text,tone="",ms=4500){
@@ -6314,7 +6547,179 @@ addEventListener("resize",()=>{if(WN&&!WN.hidden)sched(geo);if(innerWidth>=900&&
 const REG=new Set(["lang","dfmt","tfmt","nfmt","cur","cpos","cdec","cths","cds"]);
 function appRefresh(){try{if(typeof R=="function")R();if(typeof refreshWins=="function")refreshWins()}catch(e){}trAll()}
 /* traduction de l'interface de l'application (texte exact → fr/mg/en) */
-const AD={"Synchro & aide":["Fampifanarahana sy fanampiana","Sync & help"],"Réduire Synchro et aide":["Ahena ny fampifanarahana sy fanampiana","Collapse Sync and help"],"Afficher Synchro et aide":["Aseho ny fampifanarahana sy fanampiana","Expand Sync and help"],"Vue d’ensemble":["Topimaso","Overview"],"Calendrier & Agenda":["Kalandrie sy fandaharam-potoana","Calendar & Agenda"],"Activité agricole":["Asa fambolena sy tahiry","Agricultural operations"],"Commercial":["Varotra sy baiko","Commercial"],"Finance":["Fitantanam-bola","Finance"],"Analyse":["Famakafakana","Analysis"],"Administration":["Fitantanana","Administration"],"Achats & ventes":["Fividianana sy varotra","Purchases & sales"],"Tableau de bord":["Tabilao fanaraha-maso","Dashboard"],"Commandes":["Baiko","Orders"],"Stock":["Tahiry","Stock"],"Livraisons et paiements":["Fandefasana sy fandoavana","Deliveries and payments"],"Fournisseurs et clients":["Mpamatsy sy mpanjifa","Suppliers and customers"],"Transporteur":["Mpitatitra","Carrier"],"Mes produits":["Ny vokatro","My products"],"Finances":["Fitantanam-bola","Finances"],"Saisons HS/BS":["Vanim-potoana HS/BS","HS/BS seasons"],"Historique":["Tantara","History"],"Rechercher (Ctrl+K)":["Hikaroka (Ctrl+K)","Search (Ctrl+K)"],"Rechercher…":["Hikaroka…","Search…"],"Thème personnalisé":["Lohahevitra manokana","Custom theme"],"Alertes":["Fampitandremana","Alerts"],"Manuel":["Boky torolalana","Manual"],"Glossaire et aide":["Rakibolana sy fanampiana","Glossary and help"],"Clair ou sombre":["Mazava na maizina","Light or dark"],"Mode sombre actif — passer en mode clair":["Maody maizina — avadika mazava","Dark mode active — switch to light"],"Mode clair actif — passer en mode sombre":["Maody mazava — avadika maizina","Light mode active — switch to dark"],"Actions rapides":["Hetsika haingana","Quick actions"],"Choisir l’utilisateur":["Fidio ny mpampiasa","Choose user"],"Choisir":["Fidio","Choose"],"Utilisateur":["Mpampiasa","User"],"Utilisateur non identifié":["Mpampiasa tsy fantatra","Unidentified user"],"Menu":["Menio","Menu"],"Paramètres":["Fanamboarana","Settings"],"Bonjour 👋":["Salama 👋","Hello 👋"],"+ Nouvelle commande":["+ Baiko vaovao","+ New order"],"Nouvelle commande":["Baiko vaovao","New order"],"Nouvelle livraison":["Fandefasana vaovao","New delivery"],"Statistiques":["Antontan-isa","Statistics"],"7 jours":["7 andro","7 days"],"30 jours":["30 andro","30 days"],"90 jours":["90 andro","90 days"],"Tout":["Rehetra","All"],"Toutes":["Rehetra","All"],"CA et encaissé":["CA sy vola voaray","Revenue and collected"],"Quantité":["Habetsaka","Quantity"],"Marge brute":["Tombony tsy madio","Gross margin"],"Aperçu des ventes":["Topimaso ny varotra","Sales overview"],"Performance":["Vokatra","Performance"],"Taux d’encaissement":["Taha fanangonam-bola","Collection rate"],"Chiffre d’affaires":["Vola miditra","Revenue"],"Bénéfice net":["Tombony madio","Net profit"],"Créances clients":["Trosa amin’ny mpanjifa","Customer receivables"],"Stock de riz":["Tahiry vary","Rice stock"],"Valeur du stock":["Sandan’ny tahiry","Stock value"],"Encaissé":["Voaray","Collected"],"Reste à encaisser":["Sisa horaisina","Left to collect"],"Reste à payer":["Sisa aloa","Left to pay"],"Nouveau":["Vaovao","New"],"Activité récente":["Hetsika vao haingana","Recent activity"],"Accès rapide":["Fidirana haingana","Quick access"],"Dernières livraisons":["Fandefasana farany","Latest deliveries"],"Meilleurs clients":["Mpanjifa tsara indrindra","Top customers"],"Clients":["Mpanjifa","Customers"],"Client":["Mpanjifa","Customer"],"Fournisseurs":["Mpamatsy","Suppliers"],"Fournisseur":["Mpamatsy","Supplier"],"Livraisons":["Fandefasana","Deliveries"],"Livraison":["Fandefasana","Delivery"],"Produits":["Vokatra","Products"],"Produit":["Vokatra","Product"],"Paiements":["Fandoavana","Payments"],"Paiement":["Fandoavana","Payment"],"Transport":["Fitaterana","Transport"],"Lots":["Andiany","Lots"],"Lot":["Andiany","Lot"],"Filtrer":["Sivana","Filter"],"Filtre":["Sivana","Filter"],"Trier":["Alahatra","Sort"],"Trier par":["Alahatra araka ny","Sort by"],"Modifier":["Ovay","Edit"],"Supprimer":["Fafao","Delete"],"Encaisser":["Raiso ny vola","Collect"],"Payer le reste":["Aloa ny sisa","Pay the rest"],"Date":["Daty","Date"],"Statut":["Sata","Status"],"Montant":["Vola","Amount"],"Téléphone":["Telefaona","Phone"],"Zone":["Faritra","Area"],"Type":["Karazana","Type"],"Période":["Vanim-potoana","Period"],"Mois":["Volana","Month"],"Agenda":["Fandaharam-potoana","Agenda"],"Aujourd’hui":["Androany","Today"],"Ce mois":["Ity volana ity","This month"],"Livré":["Natolotra","Delivered"],"En cours":["Mandeha","In progress"],"En retard":["Tara","Late"],"Payé":["Voaloa","Paid"],"Payées":["Voaloa","Paid"],"Non payées":["Tsy voaloa","Unpaid"],"Total à encaisser":["Total horaisina","Total to collect"],"Hypothèses de gestion":["Fiheverana fitantanana","Management assumptions"],"Charges fixes":["Fandaniana raikitra","Fixed costs"],"Rendement":["Vokatra azo","Yield"],"Trésorerie estimée":["Tahirim-bola tombanana","Estimated cash"],"Résultat mensuel":["Valiny isam-bolana","Monthly result"],"Historique des modifications":["Tantaran’ny fanovana","Change history"],"Application mobile":["Rindranasa finday","Mobile app"],"Sauvegarde et restauration":["Fitahirizana sy famerenana","Backup and restore"],"Import":["Fampidirana","Import"],"Lun":["Alats","Mon"],"Mar":["Tal","Tue"],"Mer":["Alar","Wed"],"Jeu":["Alak","Thu"],"Ven":["Zom","Fri"],"Sam":["Asab","Sat"],"Dim":["Alah","Sun"],"Terminé":["Vita","Done"],"Annuler":["Foano","Cancel"],"Fermer":["Hidio","Close"],"Enregistrer":["Tehirizo","Save"],"Voir les détails":["Jereo ny antsipiriany","See details"],"Aucun événement ce jour-là.":["Tsy misy hetsika amin’io andro io.","No event that day."]};
+const AD={
+  "Options d’affichage":["Safidy fisehoana","Display options"],
+  "Mode d’affichage et densité":["Fisehoana sy hakitroka","View mode and density"],
+  "Barres d’outils de la fenêtre":["Anjara fitaovana eto amin’ny fikandrana","Window toolbars"],
+  "Sections de cette fenêtre":["Fizarana ato amin’ity fikandrana ity","Sections in this window"],
+  "Sections de la fenêtre":["Fizarana ato amin’ny fikandrana","Window sections"],
+  "Choisissez les sections à afficher et leur ordre":["Fidio ireo fizarana aseho sy ny filaharany","Choose which sections to display and their order"],
+  "Cochez les sections à afficher, puis ajustez leur ordre avec ↑ ↓ ou par glisser-déposer.":["Mariho ireo fizarana aseho, ary ovay ny filaharany amin’ny ↑ ↓ na fitaritana.","Check sections to display, then reorder them with ↑ ↓ or drag-and-drop."],
+  "Afficher la barre d’outils « Options d’affichage »":["Asehoy ny bara « Safidy fisehoana »","Show the “Display options” toolbar"],
+  "Afficher le « Filtre produits »":["Asehoy ny « Sivana vokatra »","Show the “Product filter”"],
+  "Un filtre global reste actif mais masqué de cette vue.":["Mbola miasa ny sivana ankapobeny fa nafenina ato.","A global filter remains active but hidden in this view."],
+  "Activer partout":["Alefaso rehetra","Enable everywhere"],
+  "Masquer partout":["Afeno rehetra","Hide everywhere"],
+  "Tout afficher":["Asehoy rehetra","Show all"],
+  "Tout masquer":["Afeno rehetra","Hide all"],
+  "Réinitialiser":["Avereno","Reset"],
+  "Configurer":["Amboary","Configure"],
+  "Masquer":["Afeno","Hide"],
+  "Masqué":["Nafenina","Hidden"],
+  "Position fixe":["Toerana raikitra","Fixed position"],
+  "Modifications enregistrées automatiquement.":["Voatahiry ho azy ny fanovana.","Changes are saved automatically."],
+  "Aucune section configurable détectée sur cette vue pour le moment.":["Tsy misy fizarana azo amboarina hita eto.","No configurable section detected in this view yet."],
+  "Toutes les sections de cette fenêtre sont masquées":["Nafenina avokoa ny fizarana ato","All sections in this window are hidden"],
+  "Ouvrez Options d’affichage pour cocher les sections à réafficher.":["Sokafy ny Safidy fisehoana mba hanehoana ny fizarana.","Open Display options to check sections to show again."],
+  "Ouvrir Options d’affichage":["Sokafy Safidy fisehoana","Open Display options"],
+  "Options d’affichage de cette fenêtre":["Safidy fisehoana ho an’ity fikandrana ity","Display options for this window"],
+  "Calendrier & Agenda — Vue d’ensemble":["Kalandrie sy fandaharam-potoana — Topimaso","Calendar & Agenda — Overview"],
+  "Calendrier & Agenda — Calendrier":["Kalandrie sy fandaharam-potoana — Kalandrie","Calendar & Agenda — Calendar"],
+  "Calendrier & Agenda — Mon agenda":["Kalandrie sy fandaharam-potoana — Ny fandaharako","Calendar & Agenda — My agenda"],
+  "Synthèse financière":["Fintina ara-bola","Financial summary"],
+  "Indicateurs clés du tableau de bord":["Tondro fototra amin’ny tabilao","Dashboard key indicators"],
+  "Alertes & vigilance":["Fampitandremana sy fitandremana","Alerts & watchlist"],
+  "Vélocité des stocks (30 j)":["Hafainganam-piodinan’ny tahiry (30 andro)","Stock velocity (30 d)"],
+  "Évolution du BFR (6 mois)":["Fivoaran’ny BFR (6 volana)","Working capital trend (6 mo)"],
+  "Budgets mensuels par catégorie":["Tetibola isam-bolana araka ny sokajy","Monthly budgets by category"],
+  "Trésorerie 12 mois & statistiques":["Tahirim-bola 12 volana sy antontan-isa","12-month cash flow & statistics"],
+  "Calendrier des commandes & échéances":["Kalandrien’ny baiko sy fe-potoana","Orders & due dates calendar"],
+  "Hypothèses de gestion globales":["Fiheverana fitantanana ankapobeny","Global management assumptions"],
+  "Indicateurs de l’agenda":["Tondron’ny fandaharam-potoana","Agenda indicators"],
+  "Résumé du jour et compteur":["Fintin’ny andro sy fanisana andro","Today summary and counter"],
+  "Échéances, retards et notes personnelles":["Fe-potoana, fahatarana sy naoty manokana","Due dates, overdue items and personal notes"],
+  "Calendrier des commandes et échéances":["Kalandrien’ny baiko sy fe-potoana","Orders and due dates calendar"],
+  "Indicateurs de mon agenda":["Tondron’ny fandaharako","My agenda indicators"],
+  "Compteur de jours intégré":["Fanisana andro ao anatiny","Embedded day counter"],
+  "Éditeur de date ou de note":["Fanovana daty na naoty","Date or note editor"],
+  "Recherche, filtres et mode d’affichage":["Fikarohana, sivana sy fisehoana","Search, filters and view mode"],
+  "Liste et calendrier de mes dates et notes":["Lisitra sy kalandrien’ny daty sy naotiko","List and calendar of my dates and notes"],
+  "Indicateurs clés achats et ventes":["Tondro fototra fividianana sy varotra","Purchases & sales key indicators"],
+  "Synthèse comparative Achats et Ventes":["Fampitahana fividianana sy varotra","Purchases vs sales summary"],
+  "Recherche et filtres achats et ventes":["Fikarohana sy sivana fividianana sy varotra","Purchases & sales search and filters"],
+  "Actions groupées sur la sélection":["Hetsika mitambatra amin’ny voafidy","Bulk actions on selection"],
+  "Tableaux Achats fournisseurs et Ventes clients":["Tabilao fividianana sy varotra","Supplier purchases and customer sales tables"],
+  "Tableau Achats et commandes fournisseurs":["Tabilao fividianana sy baiko mpamatsy","Supplier purchases and orders table"],
+  "Tableau Commandes clients et ventes":["Tabilao baiko mpanjifa sy varotra","Customer orders and sales table"],
+  "Tableaux Achats et Ventes":["Tabilao fividianana sy varotra","Purchases and sales tables"],
+  "Indicateurs clés produits et budgets":["Tondro fototra vokatra sy tetibola","Products & budgets key indicators"],
+  "Alertes de rentabilité par produit":["Fampitandremana tombony isaky ny vokatra","Product profitability alerts"],
+  "Option de transport inclus dans les ventes":["Safidy fitaterana tafiditra amin’ny varotra","Include transport in sales toggle"],
+  "Performance, résultat et budget par produit":["Vokatra, tombony sy tetibola isaky ny vokatra","Performance, result and budget by product"],
+  "Détail achat, vente et budget du produit sélectionné":["Antsipiriany fividianana, varotra sy tetibolan’ny vokatra","Selected product purchase, sale and budget details"],
+  "Indicateurs clés des commandes":["Tondro fototra amin’ny baiko","Orders key indicators"],
+  "Aperçu rapide des lots sélectionnés":["Topimaso haingana amin’ny andiany voafidy","Quick glance at selected lots"],
+  "Automatisation Décorticage → Transport":["Fandehanan’azy Fikosohana → Fitaterana","Husking → Transport automation"],
+  "Workflow des lots & manutention dynamique":["Fiasan’ny andiany sy fitondrana entana","Lot workflow & dynamic handling"],
+  "Comparatif des coûts de transport par lot":["Fampitahana ny saram-pitaterana isaky ny andiany","Transport cost comparison by lot"],
+  "Suivi commandes, livraisons et encaissements":["Fanaraha-maso baiko, fandefasana sy fandoavana","Orders, deliveries and collections tracking"],
+  "Analyse détaillée des coûts et marge nette réelle":["Famakafakana saran-javatra sy tombony madio","Detailed cost and net margin analysis"],
+  "Alertes seuils de stock minimum":["Fampitandremana fetra ambany indrindra amin’ny tahiry","Minimum stock threshold alerts"],
+  "Alertes péremption proche ou expirée":["Fampitandremana lany daty na akaiky lany daty","Expiring or expired lot alerts"],
+  "Indicateurs clés des stocks":["Tondro fototra amin’ny tahiry","Stock key indicators"],
+  "Seuils par produit et prévisions (mois prochain)":["Fetra isaky ny vokatra sy vinavina (volana manaraka)","Product thresholds and next-month forecast"],
+  "Synthèse du tableau des stocks":["Fintin’ny tabilaon’ny tahiry","Stock table summary"],
+  "Évolution des stocks FIFO par entrepôt":["Fivoaran’ny tahiry FIFO isaky ny trano fitehirizana","FIFO stock trend by warehouse"],
+  "Recherche et tri des lots en stock":["Fikarohana sy fandaharana andiany ao an-tahiry","Stock lots search and sort"],
+  "Inventaire détaillé des lots FIFO":["Lisitra antsipiriany andiany FIFO","Detailed FIFO lot inventory"],
+  "Historique des mouvements du lot sélectionné":["Tantaran’ny fivezivezen’ny andiany voafidy","Selected lot movement history"],
+  "Alertes clients & échéances":["Fampitandremana mpanjifa sy fe-potoana","Customer & due date alerts"],
+  "Indicateurs clés des livraisons":["Tondro fototra amin’ny fandefasana","Deliveries key indicators"],
+  "Recherche et filtres des livraisons":["Fikarohana sy sivana fandefasana","Deliveries search and filters"],
+  "Service SMS automatique":["Serivisy SMS mandeha ho azy","Automatic SMS service"],
+  "Suivi des livraisons & encaissements":["Fanaraha-maso fandefasana sy vola voaray","Deliveries & collections tracking"],
+  "Suivi des commandes & livraisons par lot":["Fanaraha-maso baiko sy fandefasana isaky ny andiany","Orders & deliveries tracking by lot"],
+  "Courses et frais de livraison":["Dia sy saram-pandefasana","Delivery trips and fees"],
+  "Onglets Fournisseurs, Clients et Scoring":["Vakoka Mpamatsy, Mpanjifa sy Naoty","Suppliers, Customers and Scoring tabs"],
+  "Recherche et tri du répertoire":["Fikarohana sy fandaharana ny lisitra","Directory search and sort"],
+  "Calculateur du coût unitaire de transport (Ar/kg)":["Kajy saram-pitaterana isaky ny kg (Ar/kg)","Unit transport cost calculator (Ar/kg)"],
+  "Répertoire fournisseurs":["Lisitry ny mpamatsy","Supplier directory"],
+  "Fiches clients et historiques":["Taratasy mpanjifa sy tantara","Customer cards and histories"],
+  "Fiches de scoring de fiabilité":["Taratasy naoty fahatokisana","Reliability scoring cards"],
+  "Indicateurs clés des transporteurs":["Tondro fototra amin’ny mpitatitra","Carriers key indicators"],
+  "Recherche et tri des transporteurs":["Fikarohana sy fandaharana mpitatitra","Carriers search and sort"],
+  "Flotte et transporteurs":["Fiara sy mpitatitra","Fleet and carriers"],
+  "Onglets Docker, Chauffeurs propres et Tiers":["Vakoka Docker, Mpamily manokana sy Hafa","Docker, Own drivers and Third-party tabs"],
+  "Indicateurs clés manutention et transport":["Tondro fototra fitondrana entana sy fitaterana","Handling & transport key indicators"],
+  "Filtres manutention et transport":["Sivana fitondrana entana sy fitaterana","Handling & transport filters"],
+  "Tableau des opérations manutention et transport":["Tabilaon’ny asa fitondrana entana sy fitaterana","Handling & transport operations table"],
+  "Cartes mobiles manutention et transport":["Karitra finday fitondrana entana sy fitaterana","Handling & transport mobile cards"],
+  "Indicateurs clés du catalogue produits":["Tondro fototra amin’ny lisitry ny vokatra","Product catalog key indicators"],
+  "Surveillance des prix marché — Grains & Épices":["Fanaraha-maso vidin-tsena — Voa sy Zava-manitra","Market price monitoring — Grains & Spices"],
+  "Évolution historique du prix d’achat moyen":["Fivoaran’ny vidim-pividianana salan’isa","Average purchase price history"],
+  "Recherche et tri des produits":["Fikarohana sy fandaharana vokatra","Products search and sort"],
+  "Catalogue des produits (Grains & Épices)":["Lisitry ny vokatra (Voa sy Zava-manitra)","Product catalog (Grains & Spices)"],
+  "Catégories Grains et Épices":["Sokajy Voa sy Zava-manitra","Grains and Spices categories"],
+  "Sélecteur de période":["Fifidianana vanim-potoana","Period selector"],
+  "Indicateurs de synthèse des coûts":["Tondro fintin’ny saran-javatra","Cost summary indicators"],
+  "Indicateurs par type de coût et marge":["Tondro araka ny karazana sara sy tombony","Indicators by cost type and margin"],
+  "Répartition graphique des coûts":["Fitsinjarana amin’ny kisary ny saran-javatra","Cost breakdown chart"],
+  "Filtres avancés et mode d’affichage des coûts":["Sivana lalina sy fisehoan’ny sara","Advanced cost filters and view mode"],
+  "Titre du détail par produit":["Lohatenin’ny antsipiriany isaky ny vokatra","Product detail heading"],
+  "Synthèse Résultat, Cash et Engagements":["Fintina Vokatra, Vola sy Adidy","Result, Cash and Commitments summary"],
+  "Suivi budgétaire par produit":["Fanaraha-maso tetibola isaky ny vokatra","Budget tracking by product"],
+  "Onglets Créances, Commandes et Achats":["Vakoka Trosa, Baiko sy Fividianana","Receivables, Orders and Purchases tabs"],
+  "Rappels rapides des créances dépassées":["Fampahatsiahivana haingana trosa tara","Quick overdue receivable reminders"],
+  "Tableau financier détaillé":["Tabilao ara-bola antsipiriany","Detailed financial table"],
+  "Indicateurs clés du budget":["Tondro fototra amin’ny tetibola","Budget key indicators"],
+  "Consommation budgétaire globale":["Fandaniana tetibola ankapobeny","Overall budget consumption"],
+  "Alertes budgétaires au-dessus de 90 %":["Fampitandremana tetibola mihoatra ny 90 %","Budget alerts above 90%"],
+  "Saisie rapide du budget d’un produit":["Fampidirana haingana tetibolan’ny vokatra","Quick product budget input"],
+  "Produits sans budget défini":["Vokatra tsy misy tetibola","Products without defined budget"],
+  "Graphiques Dépenses réelles vs Budget":["Kisary fandaniana tena izy sy tetibola","Actual expenses vs Budget charts"],
+  "Tableau récapitulatif financier et budgétaire":["Tabilao fintina ara-bola sy tetibola","Financial and budget summary table"],
+  "Paramètres de simulation (curseurs)":["Fikirana simulation (mpanitsy)","Simulation parameters (sliders)"],
+  "Indicateurs clés de trésorerie":["Tondro fototra amin’ny tahirim-bola","Cash flow key indicators"],
+  "Alerte et suivi des soldes cumulés":["Fampitandremana sy fanaraha-maso ambim-bola","Cumulative balance alert and tracking"],
+  "Analyse et conseil de trésorerie":["Famakafakana sy torohevitra tahirim-bola","Cash flow analysis and advice"],
+  "Évolution du solde (barres empilées 12 mois)":["Fivoaran’ny ambim-bola (12 volana)","Balance evolution (12-month stacked bars)"],
+  "Graphiques Entrées, Sorties et Solde cumulé":["Kisary vola miditra, mivoaka ary ambim-bola","Inflows, Outflows and Balance charts"],
+  "Tableau de détail mensuel (12 mois)":["Tabilao antsipiriany isam-bolana (12 volana)","Monthly detail table (12 months)"],
+  "Entrées par client et sorties par poste":["Vola miditra araka ny mpanjifa sy mivoaka araka ny antony","Inflows by customer and outflows by category"],
+  "Filtre des mois (Tous, Soudure, Critiques)":["Sivana volana (Rehetra, Maitsoahitra, Maika)","Month filter (All, Lean season, Critical)"],
+  "Fiches mensuelles détaillées":["Taratasy antsipiriany isam-bolana","Detailed monthly cards"],
+  "Croissance et performances mensuelles":["Fitomboana sy vokatra isam-bolana","Monthly growth and performance"],
+  "Indicateur de point mort et seuil de rentabilité":["Tondro fetra tsy matiantoka","Break-even point indicator"],
+  "Évolution quotidienne du chiffre d’affaires (30 j)":["Fivoaran’ny vola miditra isan’andro (30 andro)","Daily revenue trend (30 d)"],
+  "Évolution mensuelle de la marge brute":["Fivoaran’ny tombony tsy madio isam-bolana","Monthly gross margin trend"],
+  "Répartition du CA par catégorie (Grains vs Épices)":["Fitsinjarana vola miditra (Voa sy Zava-manitra)","Revenue split by category (Grains vs Spices)"],
+  "Calendrier des échéances et livraisons prévues":["Kalandrien’ny fe-potoana sy fandefasana","Upcoming due dates and deliveries calendar"],
+  "Synthèse et recommandation d’analyse":["Fintina sy soso-kevitra famakafakana","Analysis summary and recommendation"],
+  "Marges par client et par produit":["Tombony isaky ny mpanjifa sy vokatra","Margins by customer and product"],
+  "Prévision des ventes à 3 mois":["Vinavina varotra 3 volana","3-month sales forecast"],
+  "Onglets Relances, Documents, Lots, Fournisseurs et Clients":["Vakoka Fampahatsiahivana, Taratasy, Andiany, Mpamatsy sy Mpanjifa","Reminders, Documents, Lots, Suppliers and Customers tabs"],
+  "Automatisation des rappels de paiement":["Fampahatsiahivana fandoavana mandeha ho azy","Automatic payment reminders"],
+  "Cartes de relances clients":["Karitra fampahatsiahivana mpanjifa","Customer reminder cards"],
+  "Identité de l’entreprise sur les documents":["Mombamomba ny orinasa eo amin’ny taratasy","Company details on documents"],
+  "Bons de livraison et factures PDF":["Bons de livraison sy faktiora PDF","Delivery notes and PDF invoices"],
+  "Suivi des lots, réceptions, péremptions et pertes":["Fanaraha-maso andiany, fandraisana, daty lany sy fatiantoka","Lots, receipts, expiry and losses tracking"],
+  "Comparatif des prix fournisseurs":["Fampitahana vidin’ny mpamatsy","Supplier price comparison"],
+  "Fiches clients et relances rapides":["Taratasy mpanjifa sy fampahatsiahivana haingana","Customer cards and quick reminders"],
+  "Onglets Sauvegardes, Équipe et Journal rapide":["Vakoka Fitahirizana, Ekipa sy Tantara haingana","Backups, Team and Quick log tabs"],
+  "Indicateurs de fiabilité et sauvegardes":["Tondro fahatokisana sy fitahirizana","Reliability and backup indicators"],
+  "Sauvegarde et restauration rapide":["Fitahirizana sy famerenana haingana","Quick backup and restore"],
+  "Sauvegardes rapides récentes (localStorage)":["Fitahirizana haingana farany (localStorage)","Recent quick backups (localStorage)"],
+  "Export et import JSON externe":["Famoahana sy fampidirana JSON ivelany","External JSON export and import"],
+  "Instantanés automatiques récents":["Sary tahiry mandeha ho azy farany","Recent automatic snapshots"],
+  "Utilisateurs et rôles":["Mpampiasa sy andraikitra","Users and roles"],
+  "Matrice des permissions par rôle":["Tabilaon’ny fahazoan-dalana araka ny andraikitra","Role permissions matrix"],
+  "15 dernières modifications":["Fanovana 15 farany","Last 15 changes"],
+  "Rapport mensuel imprimable (PDF)":["Tatitra isam-bolana azo atonta (PDF)","Printable monthly report (PDF)"],
+  "Exports tableur (Excel & Google Sheets)":["Famoahana takelaka (Excel & Google Sheets)","Spreadsheet exports (Excel & Google Sheets)"],
+  "Indicateurs clés saisonniers HS / BS":["Tondro fototra vanim-potoana HS / BS","Seasonal HS / BS key indicators"],
+  "Alerte paramètres basse saison (BS)":["Fampitandremana fikirana vanim-potoana ambany (BS)","Low season (BS) parameters alert"],
+  "Scénarios Pessimiste, Réaliste et Optimiste":["Seho Ratsy, Marina ary Tsara","Pessimistic, Realistic and Optimistic scenarios"],
+  "Hypothèses communes HS / BS":["Fiheverana iraisana HS / BS","Shared HS / BS assumptions"],
+  "Paramètres Haute saison (5 mois) et Basse saison (7 mois)":["Fikirana vanim-potoana ambony (5 vol.) sy ambany (7 vol.)","High season (5 mo) and Low season (7 mo) parameters"],
+  "Résultat mensuel comparé et synthèse financière":["Valiny isam-bolana sy fintina ara-bola","Compared monthly result and financial summary"],
+  "Avertissement d’identification utilisateur":["Fampitandremana famantarana mpampiasa","User identification warning"],
+  "Synthèse d’audit des commandes":["Fintina fanamarinana baiko","Orders audit summary"],
+  "Barre de recherche de l’historique":["Fikarohana ao amin’ny tantara","History search bar"],
+  "Filtres de catégorie, période et tri":["Sivana sokajy, vanim-potoana sy fandaharana","Category, period and sort filters"],
+  "Journal chronologique des modifications":["Tantaran’ny fanovana araka ny fotoana","Chronological change log"],
+  "Recherche et filtres de la corbeille":["Fikarohana sy sivana fako","Trash search and filters"],
+  "Éléments supprimés récupérables":["Zavatra voafafa azo averina","Recoverable deleted items"],
+  "Synchro & aide":["Fampifanarahana sy fanampiana","Sync & help"],"Réduire Synchro et aide":["Ahena ny fampifanarahana sy fanampiana","Collapse Sync and help"],"Afficher Synchro et aide":["Aseho ny fampifanarahana sy fanampiana","Expand Sync and help"],"Vue d’ensemble":["Topimaso","Overview"],"Calendrier & Agenda":["Kalandrie sy fandaharam-potoana","Calendar & Agenda"],"Activité agricole":["Asa fambolena sy tahiry","Agricultural operations"],"Commercial":["Varotra sy baiko","Commercial"],"Finance":["Fitantanam-bola","Finance"],"Analyse":["Famakafakana","Analysis"],"Administration":["Fitantanana","Administration"],"Achats & ventes":["Fividianana sy varotra","Purchases & sales"],"Tableau de bord":["Tabilao fanaraha-maso","Dashboard"],"Commandes":["Baiko","Orders"],"Stock":["Tahiry","Stock"],"Livraisons et paiements":["Fandefasana sy fandoavana","Deliveries and payments"],"Fournisseurs et clients":["Mpamatsy sy mpanjifa","Suppliers and customers"],"Transporteur":["Mpitatitra","Carrier"],"Mes produits":["Ny vokatro","My products"],"Finances":["Fitantanam-bola","Finances"],"Saisons HS/BS":["Vanim-potoana HS/BS","HS/BS seasons"],"Historique":["Tantara","History"],"Rechercher (Ctrl+K)":["Hikaroka (Ctrl+K)","Search (Ctrl+K)"],"Rechercher…":["Hikaroka…","Search…"],"Thème personnalisé":["Lohahevitra manokana","Custom theme"],"Alertes":["Fampitandremana","Alerts"],"Manuel":["Boky torolalana","Manual"],"Glossaire et aide":["Rakibolana sy fanampiana","Glossary and help"],"Clair ou sombre":["Mazava na maizina","Light or dark"],"Mode sombre actif — passer en mode clair":["Maody maizina — avadika mazava","Dark mode active — switch to light"],"Mode clair actif — passer en mode sombre":["Maody mazava — avadika maizina","Light mode active — switch to dark"],"Actions rapides":["Hetsika haingana","Quick actions"],"Choisir l’utilisateur":["Fidio ny mpampiasa","Choose user"],"Choisir":["Fidio","Choose"],"Utilisateur":["Mpampiasa","User"],"Utilisateur non identifié":["Mpampiasa tsy fantatra","Unidentified user"],"Menu":["Menio","Menu"],"Paramètres":["Fanamboarana","Settings"],"Bonjour 👋":["Salama 👋","Hello 👋"],"+ Nouvelle commande":["+ Baiko vaovao","+ New order"],"Nouvelle commande":["Baiko vaovao","New order"],"Nouvelle livraison":["Fandefasana vaovao","New delivery"],"Statistiques":["Antontan-isa","Statistics"],"7 jours":["7 andro","7 days"],"30 jours":["30 andro","30 days"],"90 jours":["90 andro","90 days"],"Tout":["Rehetra","All"],"Toutes":["Rehetra","All"],"CA et encaissé":["CA sy vola voaray","Revenue and collected"],"Quantité":["Habetsaka","Quantity"],"Marge brute":["Tombony tsy madio","Gross margin"],"Aperçu des ventes":["Topimaso ny varotra","Sales overview"],"Performance":["Vokatra","Performance"],"Taux d’encaissement":["Taha fanangonam-bola","Collection rate"],"Chiffre d’affaires":["Vola miditra","Revenue"],"Bénéfice net":["Tombony madio","Net profit"],"Créances clients":["Trosa amin’ny mpanjifa","Customer receivables"],"Stock de riz":["Tahiry vary","Rice stock"],"Valeur du stock":["Sandan’ny tahiry","Stock value"],"Encaissé":["Voaray","Collected"],"Reste à encaisser":["Sisa horaisina","Left to collect"],"Reste à payer":["Sisa aloa","Left to pay"],"Nouveau":["Vaovao","New"],"Activité récente":["Hetsika vao haingana","Recent activity"],"Accès rapide":["Fidirana haingana","Quick access"],"Dernières livraisons":["Fandefasana farany","Latest deliveries"],"Meilleurs clients":["Mpanjifa tsara indrindra","Top customers"],"Clients":["Mpanjifa","Customers"],"Client":["Mpanjifa","Customer"],"Fournisseurs":["Mpamatsy","Suppliers"],"Fournisseur":["Mpamatsy","Supplier"],"Livraisons":["Fandefasana","Deliveries"],"Livraison":["Fandefasana","Delivery"],"Produits":["Vokatra","Products"],"Produit":["Vokatra","Product"],"Paiements":["Fandoavana","Payments"],"Paiement":["Fandoavana","Payment"],"Transport":["Fitaterana","Transport"],"Lots":["Andiany","Lots"],"Lot":["Andiany","Lot"],"Filtrer":["Sivana","Filter"],"Filtre":["Sivana","Filter"],"Trier":["Alahatra","Sort"],"Trier par":["Alahatra araka ny","Sort by"],"Modifier":["Ovay","Edit"],"Supprimer":["Fafao","Delete"],"Encaisser":["Raiso ny vola","Collect"],"Payer le reste":["Aloa ny sisa","Pay the rest"],"Date":["Daty","Date"],"Statut":["Sata","Status"],"Montant":["Vola","Amount"],"Téléphone":["Telefaona","Phone"],"Zone":["Faritra","Area"],"Type":["Karazana","Type"],"Période":["Vanim-potoana","Period"],"Mois":["Volana","Month"],"Agenda":["Fandaharam-potoana","Agenda"],"Aujourd’hui":["Androany","Today"],"Ce mois":["Ity volana ity","This month"],"Livré":["Natolotra","Delivered"],"En cours":["Mandeha","In progress"],"En retard":["Tara","Late"],"Payé":["Voaloa","Paid"],"Payées":["Voaloa","Paid"],"Non payées":["Tsy voaloa","Unpaid"],"Total à encaisser":["Total horaisina","Total to collect"],"Hypothèses de gestion":["Fiheverana fitantanana","Management assumptions"],"Charges fixes":["Fandaniana raikitra","Fixed costs"],"Rendement":["Vokatra azo","Yield"],"Trésorerie estimée":["Tahirim-bola tombanana","Estimated cash"],"Résultat mensuel":["Valiny isam-bolana","Monthly result"],"Historique des modifications":["Tantaran’ny fanovana","Change history"],"Application mobile":["Rindranasa finday","Mobile app"],"Sauvegarde et restauration":["Fitahirizana sy famerenana","Backup and restore"],"Import":["Fampidirana","Import"],"Lun":["Alats","Mon"],"Mar":["Tal","Tue"],"Mer":["Alar","Wed"],"Jeu":["Alak","Thu"],"Ven":["Zom","Fri"],"Sam":["Asab","Sat"],"Dim":["Alah","Sun"],"Terminé":["Vita","Done"],"Annuler":["Foano","Cancel"],"Fermer":["Hidio","Close"],"Enregistrer":["Tehirizo","Save"],"Voir les détails":["Jereo ny antsipiriany","See details"],"Aucun événement ce jour-là.":["Tsy misy hetsika amin’io andro io.","No event that day."]};
 for(const k in AD)TR[k]=TR[k]||AD[k];
 const TA=["aria-label","placeholder","title","data-ui-title"],orig=new WeakMap();
 const trTxt=n=>{const s=n.nodeValue,r=orig.get(n);if(r&&r.out===s)return;const k=s.trim(),d=L()>=0&&AD[k];if(!d){orig.delete(n);return}const out=s.replace(k,d[L()]);orig.set(n,{fr:s,out});n.nodeValue=out};
@@ -11799,7 +12204,7 @@ ${permPanel()}`}
 if(v=="jr"){const R_=A.slice(-15).reverse();b=`<section class="tvch"><h3>Dernières modifications</h3>${R_.map(a=>{let t;try{t=audSum(a)}catch(e){t=(a.by||"")+" : "+(a.ref||a.act||"modification")}return`<div class="tvr"><span>${esc(t)}<br><small class="mut">${new Date(a.ts).toLocaleString("fr-FR")}</small></span></div>`}).join("")||'<p class="mut">Aucune modification enregistrée.</p>'}<div class="qdb" style="margin-top:10px"><button type="button" class="btn g s" data-go="hist||">Ouvrir le journal complet</button></div></section>`}
 return`<div class="tvf" role="group">${chips}</div>${k}${b}`}
 function viewEq(){return`<div class="tv"><section class="tvh"><div><h2>Fiabilité et équipe</h2><p>Sauvegardes, droits des utilisateurs et suivi des modifications.</p></div></section><div id="eq-out" class="tv" style="animation:none">${eqPaint()}</div></div>`}
-function eqRef(){const o=$("#eq-out");if(o)o.innerHTML=eqPaint()}
+function eqRef(){const o=$("#eq-out");if(o){o.innerHTML=eqPaint();if(typeof window.__applyVdo==="function")window.__applyVdo(tab,document.getElementById("m"))}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-ev],[data-eq]");if(!t)return;const d=t.dataset;
 if(d.ev){eqS().v=d.ev;window.__appSub=window.__appSub||{};window.__appSub.eq=d.ev;if(typeof setAppHash==="function")setAppHash(true);eqRef();if(typeof syncActiveLinks==="function")syncActiveLinks()}else if(d.eq=="dl"){bkDl();eqRef()}else if(d.eq=="snap"){const ok=bkSnap(1);window.__lastBkSnapOk=ok;if(!ok)resetNotifyErr("Espace de stockage insuffisant : téléchargez plutôt un fichier.");eqRef()}
 else if(d.eq=="rs"){const x=bkList()[+d.i];if(x)bkRestore(x.js,"la sauvegarde automatique du "+dfr(x.d))}
@@ -11857,7 +12262,7 @@ function rpPaint(){const L=rpData(),ym=rpS().m,R=rpMonth(ym);
 return`<section class="tvch"><h3>Rapport mensuel</h3><div class="qdb"><label class="qdl" style="max-width:200px">Mois<input type="month" id="rp-m" value="${esc(ym)}" max="${TODAY.slice(0,7)}"></label><button type="button" class="btn s" data-rp="rep">Générer le rapport (PDF)</button></div><div class="tvk" style="margin-top:12px"><div style="--i:0" class="lkc" role="button" tabindex="0" data-go="liv||"><span>Ventes</span><b>${n(R.kg)} kg</b></div><div style="--i:1" class="lkc" role="button" tabindex="0" data-go="fin||"><span>Chiffre d’affaires</span><b>${f(R.ca)}</b></div><div style="--i:2" class="lkc" role="button" tabindex="0" data-go="ana||"><span>Marge</span><b class="${R.mg<0?"neg":"pos"}">${f(R.mg)}</b></div><div style="--i:3" class="lkc" role="button" tabindex="0" data-go="ord||"><span>Achats</span><b>${f(R.pk)}</b></div></div><p class="mut">Le rapport s’ouvre dans un nouvel onglet : choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</p></section>
 <section class="tvch"><h3>Exports de données</h3><p class="mut">CSV UTF-8 (point-virgule) ou classeur Excel natif (.xlsx) stylisé, lisibles directement dans Excel, LibreOffice et Google Sheets.</p><div class="qdb" style="margin-bottom:10px"><button type="button" class="btn s" data-rp="xlsx-all">Classeur Excel (.xlsx · toutes les feuilles)</button><button type="button" class="btn g s" data-rp="xls">Ancien classeur (.xls)</button></div><div class="tvg">${L.map(d=>`<div class="qdc lkc" role="button" tabindex="0" data-rp="pv" data-id="${d.id}" aria-label="Aperçu : ${d.name}"><b>${d.name}</b><p class="mut">${d.rows.length} ligne(s) · ${d.head.length} colonnes</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn g s" data-rp="csv" data-id="${d.id}">CSV</button><button type="button" class="btn g s" data-rp="xlsx" data-id="${d.id}">XLSX</button></div></div>`).join("")}</div></section>`}
 function viewRp(){return`<div class="tv"><section class="tvh"><div><h2>Rapports</h2><p>Rapport mensuel imprimable et exports de vos données pour Excel ou Google Sheets.</p></div></section><div id="rp-out" class="tv" style="animation:none">${rpPaint()}</div></div>`}
-function rpRef(){const o=$("#rp-out");if(o)o.innerHTML=rpPaint()}
+function rpRef(){const o=$("#rp-out");if(o){o.innerHTML=rpPaint();if(typeof window.__applyVdo==="function")window.__applyVdo(tab,document.getElementById("m"))}}
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-rp]");if(!t)return;const k=t.dataset.rp;if(k=="rep")rpPrint();else if(k=="xls")rpXls(rpData());else if(k=="xlsx-all"){if(typeof window.__downloadMultiSheetXlsx==="function")window.__downloadMultiSheetXlsx("grains-epices-"+TODAY+".xlsx","Rapports complets",rpData())}else if(k=="xlsx"){const d=rpData().find(x=>x.id==t.dataset.id);if(d&&typeof window.__downloadTableXlsx==="function")window.__downloadTableXlsx("grains-epices-"+d.id+"-"+TODAY+".xlsx",d.name,d.head,d.rows,{filtersSummary:"Rapport : "+d.name})}else if(k=="csv"){const d=rpData().find(x=>x.id==t.dataset.id);if(d)rpCsv(d)}else if(k=="pv")rpPv(t.dataset.id)});
 document.addEventListener("change",e=>{const t=e.target;if(t.id!="rp-m"||!/^\d{4}-\d{2}$/.test(t.value))return;rpS().m=t.value;rpRef()});
 
@@ -12597,6 +13002,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     tipHovered=false;
     if(lastPtr==="touch"||e.pointerType==="touch")return;
     if(tip.hidden||!curAnchor)return;
+    if(curVia==="click"||curVia==="tap"||curVia==="key")return;
     const rel=e.relatedTarget;
     if(rel&&(rel===curAnchor||(curAnchor.contains&&curAnchor.contains(rel))||(rel.closest&&rel.closest("#app-tip"))))return;
     armDuration();
@@ -12795,6 +13201,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   function hide(){
     clearTimeout(hoverTimer);clearTimeout(hideTimer);clearTimeout(durTimer);
     tipHovered=false;
+    if(curAnchor&&curAnchor.getAttribute&&curAnchor.getAttribute("aria-describedby")==="app-tip"){
+      curAnchor.removeAttribute("aria-describedby");
+    }
     if(!tip.hidden){
       tip.classList.remove("is-on","has-actions");
       tip.hidden=true;
@@ -12849,6 +13258,10 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
       const fn=curOnHide;curOnHide=null;
       try{fn()}catch(_){}
     }
+    if(typeof window.__hideUiTitleCard==="function"){try{window.__hideUiTitleCard()}catch(_){}}
+    if(curAnchor&&curAnchor!==cfg.anchor&&curAnchor.getAttribute&&curAnchor.getAttribute("aria-describedby")==="app-tip"){
+      curAnchor.removeAttribute("aria-describedby");
+    }
     syncTheme();
     curCfg=cfg;
     curAnchor=cfg.anchor||null;
@@ -12856,6 +13269,9 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     curInstanceId=cfg.instanceId||"";
     curVia=cfg.via||"hover";
     curOnHide=typeof cfg.onHide==="function"?cfg.onHide:null;
+    if(curAnchor&&curAnchor.setAttribute&&!curAnchor.getAttribute("aria-describedby")){
+      curAnchor.setAttribute("aria-describedby","app-tip");
+    }
 
     tip.classList.toggle("has-actions",!!(cfg.interactive||cfg.showClose||cfg.actionLabel||cfg.badgeAction));
     bodyEl.innerHTML=renderHtml(cfg);
@@ -12965,9 +13381,58 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   }
 
   const iconSel=".ib,.ibt,#nav button,.sp,.wb";
+  const NO_HOVER_TIP_SEL="#nav.tsb,#tsb-pop,#tsb-mob-nav,#tsb-mob-btn,#sbtog,#dcf-fab,#quick-fab,#quick-fab-col,#omc-reopen-btn,#omc-reopen-col,.fb-col-btn,.dcf-fab-colbtn,#ops-margin-calc .omc-icon-btn,.ui-help-dot";
+  const stripBlockedTitle=el=>{
+    if(!el||!el.hasAttribute||!el.hasAttribute("title"))return;
+    const tv=el.getAttribute("title")||"";
+    if(tv.trim()&&!el.getAttribute("data-ui-title"))el.setAttribute("data-ui-title",tv);
+    el.removeAttribute("title");
+  };
+  const stripBlockedTitlesIn=root=>{
+    if(!root||root.nodeType!==1)return;
+    if(root.matches&&root.matches(NO_HOVER_TIP_SEL))stripBlockedTitle(root);
+    if(root.querySelectorAll){
+      root.querySelectorAll(NO_HOVER_TIP_SEL).forEach(el=>{
+        stripBlockedTitle(el);
+        if(el.querySelectorAll)el.querySelectorAll("[title]").forEach(stripBlockedTitle);
+      });
+    }
+    if(root.closest&&root.closest(NO_HOVER_TIP_SEL)&&root.hasAttribute&&root.hasAttribute("title"))stripBlockedTitle(root);
+  };
+  stripBlockedTitlesIn(document.body);
+  try{
+    new MutationObserver(muts=>{
+      for(const m of muts){
+        if(m.type==="attributes"&&m.attributeName==="title"){
+          if(m.target&&m.target.closest&&m.target.closest(NO_HOVER_TIP_SEL))stripBlockedTitle(m.target);
+        }else if(m.type==="childList"&&m.addedNodes){
+          for(const nd of m.addedNodes){
+            if(nd&&nd.nodeType===1)stripBlockedTitlesIn(nd);
+          }
+        }
+      }
+    }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["title"]});
+  }catch(_){}
+
+  function buildAppTipCfg(appAttr){
+    if(!appAttr)return null;
+    const raw=appAttr.getAttribute("data-app-tip")||"";
+    if(!raw)return null;
+    if(raw.startsWith("{")){
+      try{return Object.assign({anchor:appAttr,source:"app-attr"},JSON.parse(raw))}catch(_){}
+    }
+    const parsed=parseTextTip(raw,{defaultTitle:"Information"});
+    if(parsed)return Object.assign({anchor:appAttr,source:"app-attr"},parsed);
+    return null;
+  }
+
   function resolveBuiltinTip(target){
     if(!target||!target.closest)return null;
     if(target.closest("#app-tip,#bulk-dd-menu,#bs,#bt,#ba,#th,#quick-fab"))return null;
+    if(target.closest(NO_HOVER_TIP_SEL)){
+      stripBlockedTitlesIn(target);
+      return null;
+    }
     if(target.closest(".ui-help-dot[data-bulk-tip],.bulk-dd-opt-info[data-bulk-tip],#bulk-dd-menu .bulk-dd-opt[data-bulk-tip-key]"))return null;
 
     const frmCtrl=target.closest("input,select,textarea,.cbt,.cbl,option");
@@ -12999,12 +13464,8 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
     const appAttr=target.closest("[data-app-tip]");
     if(appAttr&&!appAttr.hasAttribute("data-ui-help")&&!appAttr.hasAttribute("data-gl")){
-      const raw=appAttr.getAttribute("data-app-tip")||"";
-      if(raw.startsWith("{")){
-        try{return Object.assign({anchor:appAttr,source:"app-attr"},JSON.parse(raw))}catch(_){}
-      }
-      const parsed=parseTextTip(raw,{defaultTitle:"Information"});
-      if(parsed)return Object.assign({anchor:appAttr,source:"app-attr"},parsed);
+      const built=buildAppTipCfg(appAttr);
+      if(built)return built;
     }
 
     const glEl=target.closest("[data-ui-help],[data-gl]");
@@ -13022,7 +13483,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
         ic.setAttribute("data-orig-title",ic.getAttribute("title")||"");
         ic.removeAttribute("title");
       }
-      if(!ic.closest("#nav.tsb")||ic.closest("#tsb-collapse")){
+      if(!ic.closest("#nav.tsb")){
         if(!ic.closest("#nav.sb-drag")&&!(ic.closest("#nav")&&document.documentElement.dataset.stTip==="off")){
           const l=ic.getAttribute("aria-label")||ic.getAttribute("data-orig-title");
           if(l){
@@ -13063,7 +13524,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     lastPtr=e.pointerType||"mouse";
     if(tip.hidden)return;
     if(e.target.closest&&e.target.closest("#app-tip"))return;
-    if(curAnchor&&e.target.closest&&e.target.closest("[data-gl],[data-ui-help],[data-app-tip]")===curAnchor)return;
+    if(curAnchor&&e.target.closest&&(e.target.closest("[data-gl],[data-ui-help],[data-app-tip]")===curAnchor||e.target.closest(NO_HOVER_TIP_SEL)===curAnchor))return;
     if(lastPtr!=="touch")hide();
   },true);
 
@@ -13077,6 +13538,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     const tc=getTipCfg();
     if(!tc.on)return;
     if(e.target.closest&&e.target.closest("#app-tip")){clearTimeout(hideTimer);clearTimeout(durTimer);return}
+    if(e.target.closest&&e.target.closest(NO_HOVER_TIP_SEL))return;
     const cfg=resolveBuiltinTip(e.target);
     if(!cfg)return;
     if(cfg.anchor===curAnchor&&!tip.hidden){clearTimeout(hideTimer);return}
@@ -13087,6 +13549,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   document.addEventListener("pointerout",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
     if(tip.hidden||!curAnchor)return;
+    if(curVia==="click"||curVia==="tap"||curVia==="key")return;
     if(e.target.closest&&e.target.closest("#app-tip")&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#app-tip")))armDuration();
     if(curSource!=="sxs"&&curSource!=="gw"&&curSource!=="app-attr"&&curSource!=="icon"&&curSource!=="title")return;
     const rel=e.relatedTarget;
@@ -13100,6 +13563,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     const t=e.target;
     if(!t||!t.closest)return;
     if(t.closest("#app-tip")){clearTimeout(hideTimer);clearTimeout(durTimer);return}
+    if(t.closest(NO_HOVER_TIP_SEL))return;
     const cfg=resolveBuiltinTip(t);
     if(!cfg)return;
     if((t.matches&&t.matches(":focus-visible"))||cfg.source==="sxs"||cfg.source==="gw"||cfg.source==="app-attr"){
@@ -13109,6 +13573,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("focusout",()=>{
     if(tip.hidden)return;
+    if(curVia==="click"||curVia==="tap")return;
     if(curSource!=="sxs"&&curSource!=="gw"&&curSource!=="app-attr"&&curSource!=="icon"&&curSource!=="title")return;
     if(curVia==="focus")scheduleHide(80);
   });
@@ -13120,6 +13585,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     touchStartXY=null;
     const tc=getTipCfg();
     if(!tc.on){hide();return}
+    if(curAnchor&&e.target.closest&&(e.target.closest("#omc-reopen-btn")===curAnchor||e.target.closest(".ui-help-dot")===curAnchor))return;
     const cfg=resolveBuiltinTip(e.target);
     if(!cfg){
       if(e.target.closest&&e.target.closest(".recharts-wrapper,.ana-pie-stage,.ana-pie-row,[data-ti]:not(.gwb),.ui-help-dot,.bulk-dd-opt-info,.bulk-dd-opt-main"))return;
@@ -13144,6 +13610,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
       if(!tc.on)return;
       const t=e.target;
       if(t.matches("button,a,input,select,textarea,summary,[role='button']"))return;
+      if(t.closest(NO_HOVER_TIP_SEL))return;
       const cfg=resolveBuiltinTip(t);
       if(cfg){
         e.preventDefault();
@@ -13183,6 +13650,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     getCurrentSource:()=>curSource,
     getCurrentInstanceId:()=>curInstanceId,
     getElement:()=>tip,
+    buildAppTipCfg,
     esc:escT
   };
 })();
@@ -13319,6 +13787,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
     if(!el||!el.isConnected||el.hidden)return;
     if(el.classList&&(el.classList.contains("is-drag")||el.classList.contains("is-hold")))return;
     if(el.id==="quick-fab"&&el.getAttribute("aria-expanded")==="true")return;
+    if(window.__AppTooltip&&typeof window.__AppTooltip.hide==="function"){try{window.__AppTooltip.hide()}catch(_){}}
     clearTimeout(hideTimer);
     if(!renderContent(el))return;
     syncTheme();
@@ -13376,6 +13845,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
   document.addEventListener("pointerover",e=>{
     if(e.pointerType==="touch")return;
     const t=matchTarget(e.target);
+    if(t&&t.id==="quick-fab")return;
     if(!t){
       if(curAnchor&&curVia==="hover"){
         clearTimeout(hideTimer);
@@ -13405,7 +13875,7 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("focusin",e=>{
     const t=matchTarget(e.target);
-    if(!t)return;
+    if(!t||t.id==="quick-fab")return;
     let vis=false;
     try{vis=t.matches(":focus-visible")}catch(_){}
     if(!vis&&(!hadKey||Date.now()-lastPtrDown<250))return;
@@ -14104,47 +14574,33 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("pointerover",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
-    const tc=tipCfg();
-    if(!tc.on)return;
-    const api=TApi();
-    if(e.target.closest&&e.target.closest("#app-tip")){if(api)api.cancelHide();return}
-    const trig=findGlTrigger(e.target);
-    if(!trig)return;
-    if(trig===curEl&&isGlOpen()){if(api)api.cancelHide();return}
-    clearTimeout(hoverT);if(api)api.cancelHide();
-    hoverT=setTimeout(()=>showTip(trig,"hover"),Math.max(0,+tc.delay||0));
+    if(e.target.closest&&e.target.closest("#app-tip")){const api=TApi();if(api)api.cancelHide();return}
+    // Les infobulles d'aide (.ui-help-dot / data-ui-help / data-gl) s'ouvrent uniquement au clic/tap explicite.
+    return;
   });
 
   document.addEventListener("pointerout",e=>{
     if(lastPtr==="touch"||e.pointerType==="touch")return;
-    if(!isGlOpen())return;
-    const rel=e.relatedTarget;
-    if(rel&&rel.closest&&(rel.closest("#app-tip")||(curEl&&findGlTrigger(rel)===curEl)))return;
-    if((e.target.closest&&e.target.closest("[data-gl],[data-ui-help]"))||(e.target.closest&&e.target.closest("#app-tip"))){
-      schedHide(350);
-    }
+    return;
   });
 
   document.addEventListener("focusin",e=>{
     if(!tipCfg().on)return;
     const t=e.target;
     if(!t||!t.closest)return;
-    const api=TApi();
-    if(t.closest("#app-tip")){if(api)api.cancelHide();return}
-    if(t.matches("input,select,textarea"))return;
-    const trig=findGlTrigger(t);
-    if(!trig)return;
-    if(trig.classList.contains("ui-help-dot")||(t.matches&&t.matches(":focus-visible"))){
-      showTip(trig,"focus");
-    }
+    if(t.closest("#app-tip")){const api=TApi();if(api)api.cancelHide();return}
+    return;
   });
 
   document.addEventListener("focusout",e=>{
     if(!isGlOpen())return;
-    const rel=e.relatedTarget;
-    if(rel&&rel.closest&&(rel.closest("#app-tip")||(curEl&&findGlTrigger(rel)===curEl)))return;
     const api=TApi();
-    if(api&&api.getCurrentSource()==="gl")schedHide(120);
+    if(api&&api.getCurrentSource()==="gl"){
+      const rel=e.relatedTarget;
+      if(rel&&rel.closest&&rel.closest("#app-tip"))return;
+      // Ne ferme pas automatiquement une infobulle ouverte explicitement au clic
+      return;
+    }
   });
 
   document.addEventListener("keydown",e=>{
@@ -14161,12 +14617,22 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>document.q
 
   document.addEventListener("click",e=>{
     const dot=e.target.closest&&e.target.closest(".ui-help-dot[data-ui-help],.ui-help-dot[data-gl]");
-    if(!dot)return;
-    e.preventDefault();
-    e.stopPropagation();
+    if(dot){
+      e.preventDefault();
+      e.stopPropagation();
+      if(!tipCfg().on){hideTip();return}
+      if(isGlOpen()&&curEl===dot)hideTip();
+      else showTip(dot,"click");
+      return;
+    }
+    const trig=findGlTrigger(e.target);
+    if(!trig)return;
+    if(e.target.closest("button,a,input,select,textarea,summary,[role='button'],[data-go],[data-a],[data-sync-open],[data-onboard-open],[data-ord-costbtn],[data-ord-cost-detail]"))return;
+    if(trig.querySelector("input,select,textarea,button,a"))return;
     if(!tipCfg().on){hideTip();return}
-    if(isGlOpen()&&curEl===dot)hideTip();
-    else showTip(dot,"click");
+    e.stopPropagation();
+    if(isGlOpen()&&curEl===trig)hideTip();
+    else showTip(trig,"click");
   },true);
 
   document.addEventListener("pointerup",e=>{
@@ -30613,11 +31079,11 @@ body.is-wl-touch-dragging{
   margin-top:4px;
 }
 
-/* Modal Options d’affichage */
+/* Modal Options d’affichage — Frontend Design polish */
 dialog.vdo-dlg{
-  width:min(580px,calc(100vw - 24px));
+  width:min(600px,calc(100vw - 24px));
   max-width:calc(100vw - 24px);
-  max-height:min(86vh,760px);
+  max-height:min(86vh,780px);
   padding:0;
   border:1px solid var(--saas-bd-h,var(--ln));
   border-radius:var(--cr,14px);
@@ -30639,35 +31105,36 @@ dialog.vdo-dlg::backdrop{
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
-  padding:16px 18px 14px;
+  padding:18px 20px 15px;
   border-bottom:1px solid var(--saas-bd,var(--ln));
-  background:color-mix(in srgb,var(--hd) 55%,var(--sf));
+  background:color-mix(in srgb,var(--hd) 45%,var(--sf));
 }
 .vdo-dlg-kicker{
-  font-size:10.5px;
-  font-weight:700;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  font-size:12px;
+  font-weight:600;
   color:var(--p);
-  margin-bottom:3px;
+  margin-bottom:2px;
+  line-height:1.3;
 }
 .vdo-dlg-hd h3{
   margin:0;
-  font-size:17px;
+  font-size:17.5px;
   font-weight:700;
   letter-spacing:-0.015em;
+  line-height:1.25;
   color:var(--ink);
 }
 .vdo-dlg-hd p{
-  margin:4px 0 0;
-  font-size:12.5px;
+  margin:5px 0 0;
+  font-size:13px;
   color:var(--mut);
-  line-height:1.4;
+  line-height:1.45;
+  max-width:56ch;
 }
 .vdo-dlg-x{
   flex:none;
-  width:32px;
-  height:32px;
+  width:34px;
+  height:34px;
   display:inline-grid;
   place-items:center;
   border-radius:8px;
@@ -30675,7 +31142,7 @@ dialog.vdo-dlg::backdrop{
   background:transparent;
   color:var(--mut);
   cursor:pointer;
-  transition:background-color .15s ease,color .15s ease,border-color .15s ease;
+  transition:background-color .14s ease,color .14s ease,border-color .14s ease;
 }
 .vdo-dlg-x:hover{
   background:color-mix(in srgb,var(--ink) 7%,transparent);
@@ -30686,10 +31153,41 @@ dialog.vdo-dlg::backdrop{
   min-height:0;
   overflow-y:auto;
   overscroll-behavior:contain;
-  padding:14px 18px 16px;
+  padding:16px 20px 18px;
   display:flex;
   flex-direction:column;
-  gap:12px;
+  gap:16px;
+}
+.vdo-sec{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding-top:14px;
+  border-top:1px solid var(--saas-bd,var(--ln));
+}
+.vdo-sec:first-child{
+  padding-top:0;
+  border-top:0;
+}
+.vdo-sec-hd{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 12px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--mut);
+  line-height:1.35;
+}
+.vdo-sec-hd.is-inline{
+  margin:0;
+  justify-content:flex-start;
+  flex-wrap:wrap;
+}
+.vdo-sec-stack{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
 }
 .vdo-tb-opt{
   display:flex;
@@ -30700,18 +31198,32 @@ dialog.vdo-dlg::backdrop{
   padding:11px 13px;
   border:1px solid var(--saas-bd,var(--ln));
   border-radius:10px;
-  background:color-mix(in srgb,var(--hd) 38%,var(--sf));
+  background:color-mix(in srgb,var(--hd) 30%,var(--sf));
 }
 .vdo-tb-chk{
   display:inline-flex;
   align-items:center;
-  gap:9px;
+  gap:10px;
   margin:0;
   font-size:13px;
   font-weight:600;
+  line-height:1.35;
   color:var(--ink);
   cursor:pointer;
   flex:1 1 240px;
+  min-width:0;
+}
+.vdo-tb-chk-stack{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  min-width:0;
+}
+.vdo-tb-chk-stack small{
+  font-size:12px;
+  font-weight:400;
+  color:var(--mut);
+  line-height:1.35;
 }
 .vdo-tb-chk input[type="checkbox"],
 .vdo-row-lbl input[type="checkbox"]{
@@ -30737,8 +31249,8 @@ dialog.vdo-dlg::backdrop{
 }
 .vdo-list-meta-cnt{
   font-size:12px;
-  font-weight:700;
-  color:var(--mut);
+  font-weight:600;
+  color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
 .vdo-list-meta-acts{
@@ -30760,16 +31272,22 @@ dialog.vdo-dlg::backdrop{
   display:flex;
   align-items:center;
   gap:8px;
-  padding:9px 10px;
+  padding:8px 10px;
   border:1px solid var(--saas-bd,var(--ln));
   border-radius:9px;
   background:var(--sf);
-  transition:border-color .14s ease,background-color .14s ease,box-shadow .14s ease,transform .16s ease,opacity .14s ease;
+  transition:border-color .14s ease,background-color .14s ease,box-shadow .14s ease,transform .15s ease,opacity .14s ease;
   user-select:none;
   -webkit-user-select:none;
 }
 .vdo-row:hover{
   border-color:color-mix(in srgb,var(--p) 35%,var(--saas-bd,var(--ln)));
+}
+.vdo-row.is-fixed{
+  background:color-mix(in srgb,var(--hd) 22%,var(--sf));
+}
+.vdo-row.is-fixed:hover{
+  border-color:var(--saas-bd-h,var(--ln));
 }
 .vdo-row.is-off{
   background:color-mix(in srgb,var(--mut) 6%,var(--sf));
@@ -30796,8 +31314,8 @@ dialog.vdo-dlg::backdrop{
 .vdo-grip{
   display:inline-grid;
   place-items:center;
-  width:24px;
-  height:28px;
+  width:26px;
+  height:30px;
   border:0;
   background:transparent;
   color:var(--mut);
@@ -30806,6 +31324,12 @@ dialog.vdo-dlg::backdrop{
   border-radius:6px;
   flex:none;
   padding:0;
+  transition:color .14s ease,background-color .14s ease;
+}
+.vdo-grip-spacer{
+  width:26px;
+  height:30px;
+  flex:none;
 }
 .vdo-grip:hover{
   color:var(--p);
@@ -30817,7 +31341,7 @@ dialog.vdo-dlg::backdrop{
 .vdo-row-lbl{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:10px;
   flex:1 1 auto;
   min-width:0;
   margin:0;
@@ -30826,8 +31350,8 @@ dialog.vdo-dlg::backdrop{
 .vdo-pos{
   min-width:20px;
   text-align:center;
-  font-size:11px;
-  font-weight:700;
+  font-size:12px;
+  font-weight:600;
   color:var(--mut);
   font-variant-numeric:tabular-nums;
   flex:none;
@@ -30835,27 +31359,30 @@ dialog.vdo-dlg::backdrop{
 .vdo-row-name{
   font-size:13px;
   font-weight:600;
+  line-height:1.35;
   color:var(--ink);
   min-width:0;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
+  white-space:normal;
+  overflow-wrap:anywhere;
 }
-.vdo-off-tag{
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.04em;
-  text-transform:uppercase;
+.vdo-off-tag,
+.vdo-fixed-tag{
+  font-size:11.5px;
+  font-weight:500;
   color:var(--mut);
   margin-left:auto;
-  padding-right:2px;
+  padding-left:6px;
   flex:none;
+  white-space:nowrap;
 }
 .vdo-row-mvs{
   display:inline-flex;
   align-items:center;
   gap:4px;
   flex:none;
+}
+.vdo-row-mvs.is-fixed-note{
+  width:60px;
 }
 .vdo-mv{
   width:28px;
@@ -30882,19 +31409,29 @@ dialog.vdo-dlg::backdrop{
   opacity:.32;
   cursor:not-allowed;
 }
+.vdo-grip:focus-visible,
+.vdo-mv:focus-visible,
+.vdo-dlg-x:focus-visible,
+.vdo-chk:focus-visible,
+[data-vdo-tb-chk]:focus-visible,
+[data-vdo-gfbar-chk]:focus-visible{
+  outline:2px solid var(--p);
+  outline-offset:2px;
+}
 .vdo-dlg-ft{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
   flex-wrap:wrap;
-  padding:12px 18px;
+  padding:12px 20px;
   border-top:1px solid var(--saas-bd,var(--ln));
-  background:color-mix(in srgb,var(--hd) 35%,var(--sf));
+  background:color-mix(in srgb,var(--hd) 30%,var(--sf));
 }
 .vdo-dlg-ft small{
-  font-size:11.5px;
+  font-size:12px;
   color:var(--mut);
+  line-height:1.35;
 }
 .vdo-no-items{
   margin:0;
@@ -30908,17 +31445,20 @@ dialog.vdo-dlg::backdrop{
 @media(max-width:640px){
   .vdo-toolbar{padding:9px 10px;gap:8px}
   .vdo-toolbar-acts{width:100%;margin-left:0}
-  .vdo-toolbar-acts .btn{flex:1 1 auto;justify-content:center}
+  .vdo-toolbar-acts .btn{flex:1 1 auto;justify-content:center;min-height:44px}
   .vdo-hd-btn .vdo-hd-lbl{display:none}
   dialog.vdo-dlg{width:calc(100vw - 14px);max-width:calc(100vw - 14px);max-height:90vh}
   .vdo-dlg-hd,.vdo-dlg-body,.vdo-dlg-ft{padding-left:12px;padding-right:12px}
-  .vdo-row-name{white-space:normal;line-height:1.25}
-  .vdo-off-tag{display:none}
-  .vdo-mv{width:34px;height:34px}
-  .vdo-grip{width:30px;height:34px}
+  .vdo-dlg-x{width:44px;height:44px}
+  .vdo-tb-chk{min-height:44px}
+  .vdo-row-lbl{min-height:44px;flex-wrap:wrap}
+  .vdo-off-tag,.vdo-fixed-tag{margin-left:0;padding-left:0}
+  .vdo-mv{width:44px;height:44px}
+  .vdo-grip,.vdo-grip-spacer{width:44px;height:44px}
+  .vdo-row-mvs.is-fixed-note{display:none}
 }
 @media(prefers-reduced-motion:reduce){
-  .vdo-row,.vdo-mv,.vdo-dlg-x,.vdo-filt-tog svg{transition:none!important}
+  .vdo-row,.vdo-mv,.vdo-grip,.vdo-dlg-x,.vdo-filt-tog svg,.vdo-hd-btn{transition:none!important}
 }
 
 /* ---------- 18B. UNIFIED VWBAR & FILTRES DANS OPTIONS D'AFFICHAGE ---------- */
@@ -30947,6 +31487,10 @@ dialog.vdo-dlg::backdrop{
   width:100%;
   padding-top:9px;
   border-top:1px solid var(--saas-bd,var(--ln));
+}
+.vdo-vw-row.is-in-dlg{
+  padding-top:0;
+  border-top:0;
 }
 .vdo-vw-row .vwbar{
   margin:0!important;
@@ -36625,7 +37169,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       : "";
     const widgetDefs = {
       pp: { label: "Synthèse financière", html: ppStrip() },
-      kpis: { label: "Indicateurs clés", html: kpis },
+      kpis: { label: "Indicateurs clés du tableau de bord", html: kpis },
       alerts: { label: "Alertes & vigilance", html: dashAlertsSection(allAl) },
       vel: { label: "Vélocité des stocks (30 j)", html: velHtml },
       bfr: { label: "Évolution du BFR (6 mois)", html: '<section class="card saas-dash-bfr-sec" aria-label="Évolution du BFR sur les 6 derniers mois"><div id="dash-bfr-line-chart"></div></section>' },
@@ -39386,7 +39930,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     const trCompareHtml = buildTransportCompareDash(list, { context: "ord" });
     const lotCostHtml = buildOrdLotCostSection(list);
     const ordWidgets = {
-      kpis: { label: "Indicateurs clés", html: kpisHtml },
+      kpis: { label: "Indicateurs clés des commandes", html: kpisHtml },
       qg: { label: "Aperçu rapide des lots sélectionnés", html: quickGlanceHtml },
       auto: { label: "Automatisation Décorticage → Transport", html: ordAutoBar },
       flow: { label: "Workflow des lots & manutention dynamique", html: flowBodyHtml },
@@ -43036,7 +43580,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       '</div>';
     const livWidgets = {
       alerts: { label: "Alertes clients & échéances", html: cliAlertsHtml },
-      kpis: { label: "Indicateurs clés", html: livKpisHtml },
+      kpis: { label: "Indicateurs clés des livraisons", html: livKpisHtml },
       filt: { label: "Recherche et filtres des livraisons", html: filterBar },
       sms: { label: "Service SMS automatique", html: smsBarHtml },
       deliv: { label: "Suivi des livraisons & encaissements", html: delivFlowHtml },
@@ -43965,9 +44509,11 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         b.classList.toggle("is-crit", isCrit);
         b.classList.toggle("is-warn", !isCrit);
       }
-      navStk.setAttribute("aria-label", (navStk.closest(".tsb") ? "Stock & traçabilité" : "Stock") + (c ? " (" + info.label + ")" : ""));
-      if (c) navStk.title = info.label;
-      else navStk.removeAttribute("title");
+      const navStkLbl = (navStk.closest(".tsb") ? "Stock & traçabilité" : "Stock") + (c ? " (" + info.label + ")" : "");
+      navStk.setAttribute("aria-label", navStkLbl);
+      if (c) navStk.setAttribute("data-ui-title", info.label);
+      else navStk.removeAttribute("data-ui-title");
+      navStk.removeAttribute("title");
     }
 
     const mobNb = document.querySelector('#tsb-mob-nav [data-tab="stk"] .tsb-mob-nb');
@@ -50303,7 +50849,8 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       btn.setAttribute("data-sync-tone", st.tone);
       btn.setAttribute("data-net", st.online ? "online" : "offline");
       btn.setAttribute("data-sync", st.tone === "no" ? "err" : "ok");
-      btn.setAttribute("title", st.detail);
+      btn.setAttribute("data-ui-title", st.detail);
+      btn.removeAttribute("title");
       btn.setAttribute("aria-label", st.label + " — " + st.detail);
       const lbl = btn.querySelector("#tsb-sync-lbl, .tsb-sync-lbl");
       const sub = btn.querySelector("#tsb-sync-sub, .tsb-sync-sub");
@@ -50315,7 +50862,8 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       rail.setAttribute("data-sync-tone", st.tone);
       rail.setAttribute("data-net", st.online ? "online" : "offline");
       rail.setAttribute("data-sync", st.tone === "no" ? "err" : "ok");
-      rail.setAttribute("title", st.label + " · " + st.detail);
+      rail.setAttribute("data-ui-title", st.label + " · " + st.detail);
+      rail.removeAttribute("title");
       rail.setAttribute("aria-label", st.label);
     }
     const footTog = document.getElementById("tsb-foot-tog");
@@ -50323,7 +50871,8 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       footTog.setAttribute("data-sync-tone", st.tone);
       footTog.setAttribute("data-net", st.online ? "online" : "offline");
       footTog.setAttribute("data-sync", st.tone === "no" ? "err" : "ok");
-      footTog.setAttribute("title", st.label + " · " + st.detail);
+      footTog.setAttribute("data-ui-title", st.label + " · " + st.detail);
+      footTog.removeAttribute("title");
     }
     syncPwaInstallButtons();
     updateOfflineBanner();
@@ -51091,10 +51640,37 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         const c = getFloatingCfg().omc;
         return !!(c.drag || c.pos === "free");
       });
-      reopen.addEventListener("click", () => {
+      reopen.addEventListener("click", (e) => {
         if (reopen.dataset.justDragged && Date.now() - +reopen.dataset.justDragged < 240) return;
+        const directOpen = reopen.dataset.omcDirectOpen === "1";
+        if (directOpen) delete reopen.dataset.omcDirectOpen;
         const cfg = getFloatingCfg().omc;
         const curTab = typeof tab !== "undefined" ? tab : "";
+        const tipApi = window.__AppTooltip;
+        const tc = typeof window.__getTooltipCfg === "function" ? window.__getTooltipCfg() : { on: true };
+        if (!directOpen && calcState.closed && tc.on && tipApi && typeof tipApi.buildAppTipCfg === "function") {
+          e.stopPropagation();
+          if (tipApi.isOpen() && tipApi.getCurrentAnchor() === reopen) {
+            tipApi.hide();
+            return;
+          }
+          const tipCfg = tipApi.buildAppTipCfg(reopen);
+          if (tipCfg) {
+            tipApi.show(Object.assign({}, tipCfg, {
+              via: "click",
+              showClose: true,
+              interactive: true,
+              onBadgeAction: () => {
+                calcState.closed = false;
+                calcState.min = false;
+                calcState.forceTab = curTab;
+                saveCalcState();
+                renderOpsMarginCalc(curTab);
+              }
+            }));
+            return;
+          }
+        }
         if (cfg.always && !calcState.closed && (isOmcAllowedOnTab(curTab, cfg) || calcState.forceTab === curTab)) {
           calcState.closed = true;
         } else {
@@ -51102,6 +51678,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
           calcState.min = false;
           calcState.forceTab = curTab;
         }
+        if (tipApi && tipApi.getCurrentAnchor() === reopen) tipApi.hide();
         saveCalcState();
         renderOpsMarginCalc(curTab);
       });
@@ -51251,7 +51828,8 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       document.body.appendChild(b);
     }
     b.setAttribute("aria-label", label);
-    b.title = label;
+    b.setAttribute("data-ui-title", label);
+    b.removeAttribute("title");
     return b;
   }
 
@@ -51489,7 +52067,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       box.innerHTML =
         '<div class="omc-hd">' +
           '<div class="omc-hd-l"><span class="omc-hd-t">Calculateur marge nette</span><button type="button" class="ui-help-dot" data-ui-help="ops_margin_calc" aria-label="Aide sur le calculateur de marge">?</button></div>' +
-          '<div class="omc-hd-r"><button type="button" class="omc-icon-btn popup-close popup-close--sm" data-omc-close="1" aria-label="Fermer le calculateur" title="Fermer">' + CLOSE_SVG + '</button></div>' +
+          '<div class="omc-hd-r"><button type="button" class="omc-icon-btn popup-close popup-close--sm" data-omc-close="1" aria-label="Fermer le calculateur">' + CLOSE_SVG + '</button></div>' +
         '</div>' +
         '<div class="omc-body"><p class="mut" style="margin:0;font-size:12.5px">Ajoutez d’abord une commande ou un lot pour estimer automatiquement sa marge nette.</p></div>';
       if (calcState.pos) clampCalcPos(box);
@@ -51520,8 +52098,8 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
           '<span class="omc-min-pill">· <strong id="omc-pill-net">' + escTxt(fmt(m.netProfit)) + '</strong></span>' +
         '</div>' +
         '<div class="omc-hd-r">' +
-          '<button type="button" class="omc-icon-btn" data-omc-toggle="1" aria-label="' + (calcState.min ? "Agrandir le calculateur" : "Réduire le calculateur") + '" title="' + (calcState.min ? "Agrandir" : "Réduire") + '">' + (calcState.min ? "＋" : "—") + '</button>' +
-          '<button type="button" class="omc-icon-btn popup-close popup-close--sm" data-omc-close="1" aria-label="Fermer le calculateur" title="Fermer">' + CLOSE_SVG + '</button>' +
+          '<button type="button" class="omc-icon-btn" data-omc-toggle="1" aria-label="' + (calcState.min ? "Agrandir le calculateur" : "Réduire le calculateur") + '">' + (calcState.min ? "＋" : "—") + '</button>' +
+          '<button type="button" class="omc-icon-btn popup-close popup-close--sm" data-omc-close="1" aria-label="Fermer le calculateur">' + CLOSE_SVG + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="omc-body">' +
@@ -52770,7 +53348,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     const gfOnVis = hasGf ? (typeof window.__vdoIsGfbarVisible !== "function" || window.__vdoIsGfbarVisible(vk)) : false;
     const gfSvg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>';
     const gfBtnHtml = hasGf
-      ? '<button type="button" class="btn g s vdo-gfbar-btn ' + (gfOnVis ? "is-on" : "is-off") + '" data-vdo-gfbar-tog="' + escTxt(vk) + '" aria-pressed="' + (gfOnVis ? "true" : "false") + '" title="' + (gfOnVis ? "Masquer le « Filtre produits » de cette vue" : "Afficher le « Filtre produits » dans cette vue") + '">' + gfSvg + '<span>Filtre produits</span></button>'
+      ? '<button type="button" class="btn g s vdo-gfbar-btn ' + (gfOnVis ? "is-on" : "is-off") + '" data-vdo-gfbar-tog="' + escTxt(vk) + '" aria-pressed="' + (gfOnVis ? "true" : "false") + '">' + gfSvg + '<span>Filtre produits</span></button>'
       : '';
     const barHtml = showToolbar
       ? '<div class="dash-layout-bar wl-layout-bar vdo-wl-bar" data-wl-bar="' + escTxt(vk) + '">' +
@@ -52782,7 +53360,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
             '<button type="button" class="btn g s" data-wl-collapse-all="' + escTxt(vk) + '"' + (allCollapsed ? " disabled" : "") + '>Tout réduire</button>' +
             '<button type="button" class="btn g s" data-wl-expand-all="' + escTxt(vk) + '"' + (allExpanded ? " disabled" : "") + '>Tout étendre</button>' +
             '<button type="button" class="btn g s" data-wl-layout-reset="' + escTxt(vk) + '"' + (isDefault ? " disabled" : "") + '>Réinitialiser</button>' +
-            '<button type="button" class="btn g s" data-vdo-hidebar="' + escTxt(vk) + '" title="Masquer cette barre d’outils">Masquer</button>' +
+            '<button type="button" class="btn g s" data-vdo-hidebar="' + escTxt(vk) + '">Masquer</button>' +
           '</div>' +
         '</div>'
       : '';
@@ -59463,6 +60041,17 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
   };
 
   const VDO_FILTER_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>';
+  const VDO_AGENDA_KEYS = ["dash-agenda-ov", "dash-agenda-cal", "dash-agenda-my"];
+
+  function getVdoEffectiveKey(vk) {
+    if (vk === "dash" && typeof window.__getDashSubTab === "function" && window.__getDashSubTab() === "agenda") {
+      const sub = typeof window.__getCalAgSubTab === "function" ? window.__getCalAgSubTab() : "overview";
+      if (sub === "cal") return "dash-agenda-cal";
+      if (sub === "agenda") return "dash-agenda-my";
+      return "dash-agenda-ov";
+    }
+    return vk;
+  }
 
   function getVdoViewCfg(vk) {
     if (!vdoStore.views || typeof vdoStore.views !== "object") vdoStore.views = {};
@@ -59478,6 +60067,9 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
   }
 
   function getVdoViewTitle(vk) {
+    if (vk === "dash-agenda-ov") return "Calendrier & Agenda — Vue d’ensemble";
+    if (vk === "dash-agenda-cal") return "Calendrier & Agenda — Calendrier";
+    if (vk === "dash-agenda-my") return "Calendrier & Agenda — Mon agenda";
     if (typeof TABS !== "undefined" && Array.isArray(TABS)) {
       const hit = TABS.find((x) => x[0] === vk);
       if (hit && hit[1]) return hit[1];
@@ -59491,7 +60083,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
-      .slice(0, 36);
+      .slice(0, 40);
   }
 
   function vdoIsPinned(el) {
@@ -59499,63 +60091,279 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     const tag = el.tagName;
     if (tag === "SCRIPT" || tag === "STYLE" || tag === "DIALOG" || tag === "DATALIST" || tag === "TEMPLATE") return true;
     if (tag === "HEADER") return true;
-    if (el.classList.contains("gfb") || el.classList.contains("ord-filt-top") || el.classList.contains("vdo-toolbar") || el.classList.contains("vdo-empty") || el.classList.contains("sr-only") || el.classList.contains("saas-note-hint") || el.classList.contains("bulk-panel") || el.classList.contains("wl-layout-bar") || el.classList.contains("wl-widgets-stack") || el.classList.contains("saas-rp-print")) return true;
+    const cl = el.classList;
+    if (cl.contains("gfb") || cl.contains("ord-filt-top") || cl.contains("vdo-toolbar") || cl.contains("vdo-empty") || cl.contains("sr-only") || cl.contains("saas-note-hint") || cl.contains("bulk-panel") || cl.contains("wl-layout-bar") || cl.contains("wl-widgets-stack") || cl.contains("saas-rp-print")) return true;
+    if (cl.contains("tr-hd") || cl.contains("dash-subtabs") || cl.contains("calag-tabs") || cl.contains("saas-empty") || cl.contains("co-fr") || cl.contains("cag-kb-hint")) return true;
     if (el.id === "ord-bulk-panel" || el.id === "wl-live-status-dash" || el.id === "wl-live-status-ord" || el.id === "wl-live-status-liv") return true;
-    if (el.classList.contains("tvh")) return true;
-    if (el.classList.contains("bar") && el === el.parentElement.firstElementChild) return true;
+    if (cl.contains("tvh")) return true;
+    if (cl.contains("bar") && el.parentElement && el === el.parentElement.firstElementChild) return true;
+    if (tag === "P" && cl.contains("mut")) return true;
     return false;
   }
 
-  function vdoGuessLabel(el, idx) {
-    if (el.dataset && el.dataset.vdoLabel) return el.dataset.vdoLabel.trim();
-    const aria = el.getAttribute("aria-label");
-    if (aria && aria.trim() && aria.trim().length <= 80) return aria.trim();
-    const hd = el.querySelector(":scope > h2, :scope > h3, :scope > h4, :scope > summary, :scope > .saas-tw-hd h3, :scope > .saas-sec-hd h3, :scope > .saas-ord-sec-hd h3, :scope > .bar h2, :scope > .bar h3, :scope > div > h3, :scope > div > h2");
-    if (hd && hd.textContent && hd.textContent.trim()) {
-      const txt = hd.textContent.replace(/\s+/g, " ").trim();
-      if (txt.length >= 2) return txt.slice(0, 72);
-    }
-    const cls = el.className && typeof el.className === "string" ? el.className : "";
-    if (el.id === "tre-ctl") return "Paramètres de simulation";
-    if (el.id === "tre-out") return "Projection de trésorerie";
-    if (el.id === "qd-out") return "Contenu de gestion quotidienne";
-    if (/\bsaas-kpis\b|\btvk\b/.test(cls)) return "Indicateurs clés";
-    if (/\bsaas-ord-filt\b/.test(cls)) return "Recherche et filtres";
-    if (/\bsaas-tabs\b|\bseg\b|\btvf\b|\bmt-tabs\b|\bfin-tabs\b/.test(cls)) return "Navigation interne (onglets)";
-    if (/\bsort\b|\bvwbar\b/.test(cls)) return "Tri et mode d’affichage";
-    if (/\btiers-trcalc\b/.test(cls)) return "Calculateur de coût transport";
-    if (/\bsaas-tw\b|\btw2\b|\btw\b/.test(cls)) return "Tableau de données";
-    if (/\btvch\b/.test(cls)) return "Graphique et synthèse";
-    if (/\btvg\b/.test(cls)) return "Liste détaillée";
-    if (/\bal\b/.test(cls)) return "Alertes et informations";
-    if (/\bpg\b/.test(cls)) return "Barre de progression";
-    if (/\bsaas-empty\b/.test(cls)) return "Message d’état vide";
-    if (/\bsaas-onboard\b|\bonb-/.test(cls)) return "Guide de démarrage";
-    if (/\bcard\b/.test(cls)) {
-      const ch = el.querySelector("h2, h3, h4, b");
-      if (ch && ch.textContent.trim()) return ch.textContent.replace(/\s+/g, " ").trim().slice(0, 72);
-      return "Carte " + (idx + 1);
-    }
-    if (el.tagName === "P") {
-      const t = el.textContent.replace(/\s+/g, " ").trim();
-      if (t) return t.length > 52 ? t.slice(0, 50) + "…" : t;
-    }
-    return "Section " + (idx + 1);
+  function vdoCleanText(str, maxLen) {
+    const t = String(str || "").replace(/\s+/g, " ").trim();
+    if (!t) return "";
+    return maxLen && t.length > maxLen ? t.slice(0, maxLen).trim() : t;
   }
 
-  function vdoResolveContainer(rootEl) {
+  function vdoResolveSectionMeta(el, idx, vk) {
+    if (el.dataset && el.dataset.vdoForcedKey && el.dataset.vdoForcedLabel) {
+      return { key: el.dataset.vdoForcedKey, label: el.dataset.vdoForcedLabel };
+    }
+    const cls = el.className && typeof el.className === "string" ? el.className : "";
+    const id = el.id || "";
+    const aria = vdoCleanText(el.getAttribute("aria-label"), 84);
+    const hdEl = el.querySelector(":scope > h2, :scope > h3, :scope > h4, :scope > summary, :scope > .saas-tw-hd h3, :scope > .saas-sec-hd h3, :scope > .saas-ord-sec-hd h3, :scope > .saas-stk-sum-hd .saas-stk-sum-title, :scope > .saas-bud-gprog-hd strong, :scope > .ana-line-hd h3, :scope > .pa-sec-hd h3, :scope > .qbk-hd h3, :scope > .bar h2, :scope > .bar h3, :scope > div > h3, :scope > div > h2");
+    const hd = hdEl ? vdoCleanText(hdEl.textContent, 80) : "";
+    const has = (re) => re.test(cls);
+
+    // 1. Exact ID-based mappings (stable across FR/MG/EN)
+    if (id === "tre-ctl") return { key: "tre-ctl", label: "Paramètres de simulation (curseurs)" };
+    if (id === "gw-out") return { key: "ana-growth", label: "Croissance et performances mensuelles" };
+    if (id === "ana-cal-wrap") return { key: "ana-cal", label: "Calendrier des échéances et livraisons prévues" };
+    if (id === "prod-price-alerts-sec") return { key: "prod-price-alerts", label: "Surveillance des prix marché — Grains & Épices" };
+    if (id === "prod-price-card") return { key: "prod-price-chart", label: "Évolution historique du prix d’achat moyen" };
+    if (id === "stk-fifo-d3-sec") return { key: "stk-fifo-chart", label: "Évolution des stocks FIFO par entrepôt" };
+    if (id === "stk-hist-panel") return { key: "stk-lot-hist", label: "Historique des mouvements du lot sélectionné" };
+    if (id === "qd-rel-cards") return { key: "qd-rel-cards", label: "Cartes de relances clients" };
+
+    // 2. Per-window exact semantic mappings
+    if (vk === "dash-agenda-ov") {
+      if (has(/\bdag-kpis\b|\bcag-ov-kpis\b/)) return { key: "cag-ov-kpis", label: "Indicateurs de l’agenda" };
+      if (has(/\bcag-ov-hero\b|\bcag-hero\b/)) return { key: "cag-ov-hero", label: "Résumé du jour et compteur" };
+      if (has(/\bcag-ov-grid\b/)) return { key: "cag-ov-grid", label: "Échéances, retards et notes personnelles" };
+    }
+    if (vk === "dash-agenda-cal") {
+      if (hd) return { key: "cag-cal-main", label: hd };
+      return { key: "cag-cal-main", label: "Calendrier des commandes et échéances" };
+    }
+    if (vk === "dash-agenda-my") {
+      if (has(/\bdag-kpis\b/)) return { key: "dag-kpis", label: "Indicateurs de mon agenda" };
+      if (has(/\bdag-dc\b|\bdcf-emb\b/)) return { key: "dag-counter", label: "Compteur de jours intégré" };
+      if (has(/\bdag-editor\b|\bcalag-editor\b/)) return { key: "dag-editor", label: "Éditeur de date ou de note" };
+      if (has(/\bdag-bar\b/)) return { key: "dag-bar", label: "Recherche, filtres et mode d’affichage" };
+      if (has(/\bdag-list\b|\bdag-cal\b|\bdag-body\b|\bdag-grid\b|\bcard\b/)) return { key: "dag-body", label: "Liste et calendrier de mes dates et notes" };
+    }
+
+    if (vk === "av") {
+      if (has(/\bsaas-kpis\b/)) return { key: "av-kpis", label: "Indicateurs clés achats et ventes" };
+      if (has(/\bav-bal\b/)) return { key: "av-bal", label: "Synthèse comparative Achats et Ventes" };
+      if (has(/\bsaas-ord-filt\b/)) return { key: "av-filt", label: "Recherche et filtres achats et ventes" };
+      if (has(/\bav-bulk-bar\b/)) return { key: "av-bulk", label: "Actions groupées sur la sélection" };
+      if (has(/\bav-grid\b/)) {
+        const hasBuy = !!el.querySelector('[aria-label="Achats et commandes fournisseurs"]');
+        const hasSell = !!el.querySelector('[aria-label="Commandes clients et ventes"]');
+        if (hasBuy && hasSell) return { key: "av-panels", label: "Tableaux Achats fournisseurs et Ventes clients" };
+        if (hasBuy) return { key: "av-panels", label: "Tableau Achats et commandes fournisseurs" };
+        if (hasSell) return { key: "av-panels", label: "Tableau Commandes clients et ventes" };
+        return { key: "av-panels", label: "Tableaux Achats et Ventes" };
+      }
+    }
+
+    if (vk === "pp") {
+      if (has(/\bsaas-kpis\b/)) return { key: "pp-kpis", label: "Indicateurs clés produits et budgets" };
+      if (has(/\bal\b/)) return { key: "pp-alerts", label: "Alertes de rentabilité par produit" };
+      if (has(/\bsaas-toolbar\b/)) return { key: "pp-transport", label: "Option de transport inclus dans les ventes" };
+      if (has(/\bsaas-tw\b/)) return { key: "pp-table", label: "Performance, résultat et budget par produit" };
+      if (has(/\bsaas-2col\b/)) return { key: "pp-detail", label: "Détail achat, vente et budget du produit sélectionné" };
+    }
+
+    if (vk === "stk") {
+      if (has(/\bsaas-stk-alert-banner\b/)) return { key: "stk-low-alert", label: "Alertes seuils de stock minimum" };
+      if (has(/\bsaas-exp-banner\b/)) return { key: "stk-exp-alert", label: "Alertes péremption proche ou expirée" };
+      if (has(/\bsaas-kpis\b/)) return { key: "stk-kpis", label: "Indicateurs clés des stocks" };
+      if (has(/\bsaas-tw\b/) && /Seuils d’alerte/i.test(aria)) return { key: "stk-thresholds", label: "Seuils par produit et prévisions (mois prochain)" };
+      if (has(/\bsaas-stk-summary-card\b/)) return { key: "stk-summary", label: "Synthèse du tableau des stocks" };
+      if (has(/\bsaas-toolbar\b/)) return { key: "stk-sort", label: "Recherche et tri des lots en stock" };
+      if (has(/\bsaas-stk-tb\b/)) return { key: "stk-table", label: "Inventaire détaillé des lots FIFO" };
+    }
+
+    if (vk === "fc") {
+      if (has(/\bsaas-tabs\b/)) return { key: "fc-tabs", label: "Onglets Fournisseurs, Clients et Scoring" };
+      if (has(/\bsaas-toolbar\b/)) return { key: "fc-sort", label: "Recherche et tri du répertoire" };
+      if (has(/\btiers-trcalc-fold\b|\btiers-trcalc\b/)) return { key: "fc-trcalc", label: "Calculateur du coût unitaire de transport (Ar/kg)" };
+      if (has(/\bsaas-tw\b/)) return { key: "fc-table", label: hd || "Répertoire fournisseurs" };
+      if (el.tagName === "ARTICLE" && has(/\bsaas-ord\b/)) return { key: "fc-cli-cards", label: "Fiches clients et historiques" };
+      if (has(/\btvg\b/)) return { key: "fc-scoring", label: "Fiches de scoring de fiabilité" };
+    }
+
+    if (vk === "tp") {
+      if (has(/\bsaas-kpis\b/)) return { key: "tp-kpis", label: "Indicateurs clés des transporteurs" };
+      if (has(/\bsaas-toolbar\b/)) return { key: "tp-sort", label: "Recherche et tri des transporteurs" };
+      if (has(/\bsaas-tw\b/)) return { key: "tp-table", label: "Flotte et transporteurs" };
+      if (has(/\bsaas-trc-dash\b/)) return { key: "tp-compare", label: "Comparatif des coûts de transport par lot" };
+    }
+
+    if (vk === "mt") {
+      if (has(/\bsaas-mt-top\b/)) return { key: "mt-tabs", label: "Onglets Docker, Chauffeurs propres et Tiers" };
+      if (has(/\bsaas-kpis\b/)) return { key: "mt-kpis", label: "Indicateurs clés manutention et transport" };
+      if (has(/\btiers-trcalc\b/)) return { key: "mt-trcalc", label: "Calculateur du coût unitaire de transport (Ar/kg)" };
+      if (has(/\bmt-filt\b/)) return { key: "mt-filt", label: "Filtres manutention et transport" };
+      if (has(/\bmt-table-wrap\b/)) return { key: "mt-table", label: "Tableau des opérations manutention et transport" };
+      if (has(/\bmt-mob-list\b/)) return { key: "mt-mob-list", label: "Cartes mobiles manutention et transport" };
+    }
+
+    if (vk === "prod") {
+      if (has(/\bsaas-kpis\b/)) return { key: "prod-kpis", label: "Indicateurs clés du catalogue produits" };
+      if (has(/\bsaas-toolbar\b/)) return { key: "prod-sort", label: "Recherche et tri des produits" };
+      if (has(/\bsaas-tw\b/)) return { key: "prod-table", label: "Catalogue des produits (Grains & Épices)" };
+    }
+
+    if (vk === "cout") {
+      if (el.querySelector && el.querySelector('.saas-tabs[aria-label="Catégorie"]')) return { key: "cout-cat-tabs", label: "Catégories Grains et Épices" };
+      if (has(/\bco-per\b/)) return { key: "cout-period", label: "Sélecteur de période" };
+      if (has(/\bsaas-kpis\b/)) {
+        const isFirst = !el.previousElementSibling || !el.previousElementSibling.classList.contains("saas-kpis");
+        return isFirst
+          ? { key: "cout-kpis-tot", label: "Indicateurs de synthèse des coûts" }
+          : { key: "cout-kpis-detail", label: "Indicateurs par type de coût et marge" };
+      }
+      if (has(/\bcard\b/) && el.querySelector && el.querySelector(".co-bar, .co-leg")) return { key: "cout-chart", label: "Répartition graphique des coûts" };
+      if (has(/\bco-f\b/)) return { key: "cout-filters", label: "Filtres avancés et mode d’affichage des coûts" };
+      if (el.querySelector && el.querySelector("h3") && /Détail par produit/.test(el.textContent || "")) return { key: "cout-detail-hd", label: "Titre du détail par produit" };
+      if (has(/\bco-p\b|\bcard\b/)) return { key: "cout-prod-card-" + (idx + 1), label: hd || ("Coûts détaillés : " + vdoCleanText(el.querySelector("b,strong")?.textContent, 42)) };
+    }
+
+    if (vk === "fin") {
+      if (has(/\bsaas-fin-groups\b/)) return { key: "fin-groups", label: "Synthèse Résultat, Cash et Engagements" };
+      if (has(/\bsaas-catbud-sec\b/)) return { key: "fin-catbud", label: "Budgets mensuels par catégorie" };
+      if (has(/\bsaas-bud-sec\b/)) return { key: "fin-bud-sec", label: "Suivi budgétaire par produit" };
+      if (has(/\bsaas-tabs\b/)) return { key: "fin-tabs", label: "Onglets Créances, Commandes et Achats" };
+      if (has(/\bsaas-rel-fin-bar\b/)) return { key: "fin-rel-bar", label: "Rappels rapides des créances dépassées" };
+      if (has(/\bsaas-tw\b/)) return { key: "fin-table", label: hd || "Tableau financier détaillé" };
+    }
+
+    if (vk === "bud") {
+      if (has(/\bsaas-kpis\b/)) return { key: "bud-kpis", label: "Indicateurs clés du budget" };
+      if (has(/\bsaas-bud-gprog\b/)) return { key: "bud-gprog", label: "Consommation budgétaire globale" };
+      if (has(/\bsaas-catbud-sec\b/)) return { key: "bud-catbud", label: "Budgets mensuels par catégorie" };
+      if (has(/\bsaas-bud-alert90\b/)) return { key: "bud-alerts90", label: "Alertes budgétaires au-dessus de 90 %" };
+      if (has(/\bsaas-bud-quick\b/)) return { key: "bud-quick", label: "Saisie rapide du budget d’un produit" };
+      if (has(/\bsaas-bud-note\b/)) return { key: "bud-note", label: "Produits sans budget défini" };
+      if (has(/\bsaas-bud-charts\b/)) return { key: "bud-charts", label: "Graphiques Dépenses réelles vs Budget" };
+      if (has(/\bsaas-bud-sec\b|\bsaas-tw\b/)) return { key: "bud-table", label: "Tableau récapitulatif financier et budgétaire" };
+    }
+
+    if (vk === "tre") {
+      if (has(/\brdk\b/)) return { key: "tre-kpis", label: "Indicateurs clés de trésorerie" };
+      if (has(/\bsaas-tre-alert\b/)) return { key: "tre-alert", label: "Alerte et suivi des soldes cumulés" };
+      if (has(/\btva\b/)) return { key: "tre-advice", label: "Analyse et conseil de trésorerie" };
+      if (has(/\bsaas-tre-stacked-card\b/)) return { key: "tre-stacked", label: "Évolution du solde (barres empilées 12 mois)" };
+      if (has(/\brdg\b/) && el.querySelector && /Entrées mensuelles/.test(el.textContent || "")) return { key: "tre-charts-3", label: "Graphiques Entrées, Sorties et Solde cumulé" };
+      if (has(/\brdp\b/) && el.querySelector && /Détail mensuel/.test(el.textContent || "")) return { key: "tre-table", label: "Tableau de détail mensuel (12 mois)" };
+      if (has(/\brdg\b/) && el.querySelector && /Entrées par client/.test(el.textContent || "")) return { key: "tre-breakdown", label: "Entrées par client et sorties par poste" };
+      if (has(/\btvf\b/)) return { key: "tre-month-filt", label: "Filtre des mois (Tous, Soudure, Critiques)" };
+      if (has(/\btvg\b/)) return { key: "tre-month-cards", label: "Fiches mensuelles détaillées" };
+    }
+
+    if (vk === "ana") {
+      if (has(/\bana-be-card\b/)) return { key: "ana-breakeven", label: "Indicateur de point mort et seuil de rentabilité" };
+      if (el.querySelector && el.querySelector("#ana-daily-rev-area")) return { key: "ana-daily-rev", label: "Évolution quotidienne du chiffre d’affaires (30 j)" };
+      if (el.querySelector && el.querySelector("#ana-margin-line")) return { key: "ana-margin-line", label: "Évolution mensuelle de la marge brute" };
+      if (el.querySelector && el.querySelector("#ana-cat-pie")) return { key: "ana-cat-pie", label: "Répartition du CA par catégorie (Grains vs Épices)" };
+      if (has(/\btva\b/)) return { key: "ana-advice", label: "Synthèse et recommandation d’analyse" };
+      if (has(/\bsaas-2col\b/)) return { key: "ana-margins-tables", label: "Marges par client et par produit" };
+      if (hd && /Prévision des ventes/.test(hd)) return { key: "ana-forecast", label: "Prévision des ventes à 3 mois" };
+    }
+
+    if (vk === "qd") {
+      if (has(/\bsaas-tabs\b/)) return { key: "qd-tabs", label: "Onglets Relances, Documents, Lots, Fournisseurs et Clients" };
+      if (has(/\bsaas-rel-auto\b/)) return { key: "qd-rel-auto", label: "Automatisation des rappels de paiement" };
+      if (el.tagName === "DETAILS" && /Identité de l’entreprise/.test(hd)) return { key: "qd-doc-co", label: "Identité de l’entreprise sur les documents" };
+      if (has(/\bsaas-tw\b/)) {
+        if (el.classList.contains("saas-lot-qd-tb")) return { key: "qd-lot-table", label: "Suivi des lots, réceptions, péremptions et pertes" };
+        if (/Documents PDF/.test(el.textContent || "")) return { key: "qd-doc-table", label: "Bons de livraison et factures PDF" };
+      }
+      if (has(/\btvg\b/)) {
+        if (/Meilleur prix moyen|achetés/.test(el.textContent || "")) return { key: "qd-sup-cards", label: "Comparatif des prix fournisseurs" };
+        return { key: "qd-cli-cards", label: "Fiches clients et relances rapides" };
+      }
+    }
+
+    if (vk === "eq") {
+      if (has(/\bsaas-tabs\b/)) return { key: "eq-tabs", label: "Onglets Sauvegardes, Équipe et Journal rapide" };
+      if (has(/\bsaas-kpis\b/)) return { key: "eq-kpis", label: "Indicateurs de fiabilité et sauvegardes" };
+      if (has(/\bqbk-card\b/)) return { key: "eq-qbk-actions", label: "Sauvegarde et restauration rapide" };
+      if (has(/\bsaas-tw\b/) && /Sauvegardes rapides récentes/.test(hd)) return { key: "eq-qbk-list", label: "Sauvegardes rapides récentes (localStorage)" };
+      if (has(/\bcard\b/) && /JSON externe/.test(hd)) return { key: "eq-json", label: "Export et import JSON externe" };
+      if (has(/\bsaas-tw\b/) && /Instantanés automatiques/.test(hd)) return { key: "eq-snaps", label: "Instantanés automatiques récents" };
+      if (has(/\bsaas-tw\b/) && /Utilisateurs/.test(hd)) return { key: "eq-users", label: "Utilisateurs et rôles" };
+      if (has(/\bsaas-tw\b/) && /15 dernières/.test(hd)) return { key: "eq-audit-15", label: "15 dernières modifications" };
+      if (hd && /permissions|droits/i.test(hd)) return { key: "eq-perms", label: hd };
+      if (has(/\bcard\b|\bsaas-tw\b/) && /permission|matrice/i.test(el.textContent || "")) return { key: "eq-perms", label: "Matrice des permissions par rôle" };
+    }
+
+    if (vk === "rp") {
+      if (el.querySelector && el.querySelector("#rp-m")) return { key: "rp-monthly-pdf", label: "Rapport mensuel imprimable (PDF)" };
+      if (el.querySelector && el.querySelector(".saas-rp-grid")) return { key: "rp-exports", label: "Exports tableur (Excel & Google Sheets)" };
+    }
+
+    if (vk === "hs") {
+      if (has(/\bsaas-kpis\b/)) return { key: "hs-kpis", label: "Indicateurs clés saisonniers HS / BS" };
+      if (has(/\bal\b/)) return { key: "hs-alert", label: "Alerte paramètres basse saison (BS)" };
+      if (has(/\bsaas-tabs\b/)) return { key: "hs-scenarios", label: "Scénarios Pessimiste, Réaliste et Optimiste" };
+      if (hd && /Hypothèses communes/.test(hd)) return { key: "hs-common", label: "Hypothèses communes HS / BS" };
+      if (has(/\bsaas-2col\b/)) {
+        if (/Haute saison/.test(el.textContent || "")) return { key: "hs-seasons-grid", label: "Paramètres Haute saison (5 mois) et Basse saison (7 mois)" };
+        return { key: "hs-result-grid", label: "Résultat mensuel comparé et synthèse financière" };
+      }
+    }
+
+    if (vk === "hist") {
+      if (has(/\bsaas-aud-warn\b/)) return { key: "hist-warn", label: "Avertissement d’identification utilisateur" };
+      if (has(/\bsaas-aud-summary\b/)) return { key: "hist-summary", label: "Synthèse d’audit des commandes" };
+      if (el.tagName === "LABEL" && has(/\bhs\b/)) return { key: "hist-search", label: "Barre de recherche de l’historique" };
+      if (has(/\bseg\b|\btvf\b|\bh-filt\b|\bhf\b/)) return { key: "hist-filters", label: "Filtres de catégorie, période et tri" };
+      if (has(/\bhlist\b|\bsaas-tw\b|\bcard\b/)) return { key: "hist-list", label: "Journal chronologique des modifications" };
+    }
+
+    if (vk === "trash") {
+      if (has(/\btr-bar\b/)) return { key: "trash-bar", label: "Recherche et filtres de la corbeille" };
+      if (has(/\btr-list\b/)) return { key: "trash-list", label: "Éléments supprimés récupérables" };
+    }
+
+    // 3. Explicit real headings / aria-label fallback (never generic "Section N")
+    if (hd && hd.length >= 2) return { key: vdoSlug(vk + "-" + hd), label: hd };
+    if (aria && aria.length >= 2) return { key: vdoSlug(vk + "-" + aria), label: aria };
+    if (el.tagName === "P") {
+      const t = vdoCleanText(el.textContent, 64);
+      if (t) return { key: vdoSlug(vk + "-" + t), label: t };
+    }
+    if (id) return { key: "id-" + vdoSlug(id), label: getVdoViewTitle(vk) + " — " + id };
+    const firstB = el.querySelector && el.querySelector("h2, h3, h4, strong, b");
+    const bt = firstB ? vdoCleanText(firstB.textContent, 64) : "";
+    if (bt && bt.length >= 2) return { key: vdoSlug(vk + "-" + bt), label: bt };
+    return { key: vdoSlug(vk + "-bloc-" + (idx + 1)), label: getVdoViewTitle(vk) + " — Bloc " + (idx + 1) };
+  }
+
+  function vdoResolveContainer(rootEl, vk) {
     if (!rootEl) return null;
-    // Direct page wrapper (unwrap .saas-rp-screen used by tre/ana so header + cards sit at top level)
     const rawPage = rootEl.querySelector(":scope > .saas-page") || rootEl.querySelector(":scope > .tv") || rootEl;
     const page = rawPage.querySelector(":scope > .saas-rp-screen") || rawPage;
-    // Dynamic output hosts (#tre-out, #qd-out, #rp-out > .saas-rp-screen)
+    // Dash Agenda sub-tab: target active tabpanel
+    if (vk && vk.indexOf("dash-agenda-") === 0) {
+      const panel = page.querySelector(':scope > [role="tabpanel"]');
+      if (panel) {
+        const dag = panel.querySelector(":scope > .dag-wrap");
+        return { page, itemsHost: dag || panel };
+      }
+      return { page, itemsHost: page };
+    }
+    // Dynamic output hosts (#rp-out, #qd-out, #eq-out)
     const rpOut = page.querySelector(":scope > #rp-out");
     if (rpOut) {
       const rpScreen = rpOut.querySelector(":scope > .saas-rp-screen");
       return { page, itemsHost: rpScreen || rpOut };
     }
-    const dynOut = page.querySelector(":scope > #tre-out, :scope > #qd-out");
+    const dynOut = page.querySelector(":scope > #qd-out, :scope > #eq-out");
     if (dynOut) return { page, itemsHost: dynOut };
+    // Treasury: keep #tre-ctl as fixed-order toggleable extra, reorder #tre-out children
+    const treOut = page.querySelector(":scope > #tre-out");
+    if (treOut) {
+      const treCtl = page.querySelector(":scope > #tre-ctl");
+      return { page, itemsHost: treOut, extraFixedEls: treCtl ? [treCtl] : [] };
+    }
     return { page, itemsHost: page };
   }
 
@@ -59588,9 +60396,10 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     const liveKeys = (vdoCatalog[vk] || []).map((x) => x.key);
     const hiddenActive = cfg.hidden.filter((k) => liveKeys.includes(k));
     if (hiddenActive.length > 0) return false;
-    if (!def.length) return true;
-    const ord = vdoNormalizeOrder(vk, def);
-    return ord.join(",") === def.join(",");
+    const movDef = (vdoCatalog[vk] || []).filter((x) => !x.fixedOrder).map((x) => x.key);
+    if (!movDef.length) return true;
+    const ord = vdoNormalizeOrder(vk, movDef);
+    return ord.join(",") === movDef.join(",");
   }
 
   window.__vdoSetCatalog = function (vk, items) {
@@ -59613,7 +60422,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
   window.__vdoResetView = function (vk, opts) {
     const cfg = getVdoViewCfg(vk);
     cfg.hidden = [];
-    cfg.order = (vdoViewDefaults[vk] || []).slice();
+    cfg.order = (vdoCatalog[vk] || []).filter((x) => !x.fixedOrder).map((x) => x.key);
     cfg.toolbar = true;
     cfg.gfbar = true;
     saveVdoStore();
@@ -59631,14 +60440,15 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
   };
 
   function ensureHeaderVdoButton(page, vk) {
-    const hd = page.querySelector(":scope > header.saas-hd") || page.querySelector(":scope > .tvh") || page.querySelector(":scope > .bar");
+    const hd = page.querySelector(":scope > header.saas-hd") || page.querySelector(":scope > .tr-hd") || page.querySelector(":scope > .tvh") || page.querySelector(":scope > .bar");
     if (!hd) return;
     if (hd.querySelector(".vdo-hd-btn")) {
       const ex = hd.querySelector(".vdo-hd-btn");
       ex.dataset.vdoOpen = vk;
+      ex.removeAttribute("title");
       return;
     }
-    let acts = hd.querySelector(":scope > .saas-acts");
+    let acts = hd.querySelector(":scope > .saas-acts") || hd.querySelector(":scope > .tr-hd-act");
     if (!acts) {
       acts = document.createElement("div");
       acts.className = "saas-acts";
@@ -59648,16 +60458,16 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     btn.type = "button";
     btn.className = "btn g vdo-hd-btn";
     btn.dataset.vdoOpen = vk;
-    btn.title = "Options d’affichage : afficher, masquer ou déplacer les éléments";
     btn.setAttribute("aria-label", "Options d’affichage de cette fenêtre");
     btn.innerHTML = VDO_SLIDERS_SVG + '<span class="vdo-hd-lbl">Options d’affichage</span>';
     acts.prepend(btn);
   }
 
   function applyVdoGeneric(vk, rootEl) {
-    const res = vdoResolveContainer(rootEl);
+    const res = vdoResolveContainer(rootEl, vk);
     if (!res) return;
     const { page, itemsHost } = res;
+    const extraFixedEls = Array.isArray(res.extraFixedEls) ? res.extraFixedEls : [];
     ensureHeaderVdoButton(page, vk);
 
     // Clean previous injected toolbar / empty banner
@@ -59666,6 +60476,22 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       itemsHost.querySelectorAll(":scope > .vdo-empty").forEach((el) => el.remove());
     }
 
+    const usedKeys = new Set();
+    const registerEl = (el, idx, fixedOrder) => {
+      const meta = vdoResolveSectionMeta(el, idx, vk);
+      let key = meta.key || ("blk-" + (idx + 1));
+      let nDup = 2;
+      while (usedKeys.has(key)) { key = meta.key + "-" + nDup++; }
+      usedKeys.add(key);
+      el.dataset.vdoKey = key;
+      el.dataset.vdoLabel = meta.label;
+      return { key, label: meta.label, el, fixedOrder: !!fixedOrder };
+    };
+
+    const fixedItems = extraFixedEls
+      .filter((el) => el && el.nodeType === 1 && !(el.hidden && el.dataset.vdoHidden !== "1"))
+      .map((el, i) => registerEl(el, i, true));
+
     // Discover non-pinned blocks inside itemsHost
     const rawKids = [...itemsHost.children].filter((el) => !vdoIsPinned(el));
     const meaningfulKids = rawKids.filter((el) => {
@@ -59673,66 +60499,63 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       const hasMedia = el.querySelector && el.querySelector("table,input,select,textarea,button,canvas,svg,img,details");
       return hasMedia || (el.textContent && el.textContent.trim().length > 0);
     });
-
-    const usedKeys = new Set();
-    const discovered = [];
-    meaningfulKids.forEach((el, idx) => {
-      const label = vdoGuessLabel(el, idx);
-      let key = el.dataset.vdoKey || "";
-      if (!key) {
-        const base = el.id ? ("id-" + vdoSlug(el.id)) : (vdoSlug(label) || ("blk-" + (idx + 1)));
-        key = base;
-        let nDup = 2;
-        while (usedKeys.has(key)) { key = base + "-" + nDup++; }
-        el.dataset.vdoKey = key;
-      }
-      usedKeys.add(key);
-      el.dataset.vdoLabel = label;
-      discovered.push({ key, label, el });
-    });
+    const discovered = meaningfulKids.map((el, idx) => registerEl(el, idx, false));
+    const allItems = fixedItems.concat(discovered);
 
     // Save default catalog for this view
-    vdoCatalog[vk] = discovered.map((d) => ({ key: d.key, label: d.label }));
-    vdoViewDefaults[vk] = discovered.map((d) => d.key);
+    vdoCatalog[vk] = allItems.map((d) => ({ key: d.key, label: d.label, fixedOrder: d.fixedOrder }));
+    vdoViewDefaults[vk] = allItems.map((d) => d.key);
 
-    if (!discovered.length) return;
+    if (!allItems.length) return;
 
-    const liveKeys = discovered.map((d) => d.key);
-    const orderedKeys = vdoNormalizeOrder(vk, liveKeys);
     const hidSet = window.__vdoGetHiddenSet(vk);
-    const byKey = new Map(discovered.map((d) => [d.key, d.el]));
 
-    // Reorder DOM nodes in itemsHost without touching pinned elements before the first item
-    const firstNonPinned = meaningfulKids[0];
-    const anchor = document.createComment("vdo-anchor");
-    itemsHost.insertBefore(anchor, firstNonPinned);
-    let cursor = anchor;
-    orderedKeys.forEach((k) => {
-      const el = byKey.get(k);
-      if (!el) return;
-      if (cursor.nextSibling !== el) itemsHost.insertBefore(el, cursor.nextSibling);
-      cursor = el;
-      const isHid = hidSet.has(k);
-      if (isHid) {
-        el.hidden = true;
-        el.setAttribute("data-vdo-hidden", "1");
+    // Toggle fixed-order elements (e.g. #tre-ctl) cleanly without moving them out of host
+    fixedItems.forEach((d) => {
+      if (hidSet.has(d.key)) {
+        d.el.hidden = true;
+        d.el.setAttribute("data-vdo-hidden", "1");
       } else {
-        if (el.getAttribute("data-vdo-hidden") === "1") el.hidden = false;
-        el.removeAttribute("data-vdo-hidden");
+        if (d.el.getAttribute("data-vdo-hidden") === "1") d.el.hidden = false;
+        d.el.removeAttribute("data-vdo-hidden");
       }
     });
-    anchor.remove();
 
-    const visCount = orderedKeys.filter((k) => !hidSet.has(k)).length;
-    const totCount = orderedKeys.length;
+    // Reorder DOM nodes in itemsHost without touching pinned elements before the first item
+    const liveKeys = discovered.map((d) => d.key);
+    const orderedKeys = vdoNormalizeOrder(vk, liveKeys);
+    if (meaningfulKids.length) {
+      const byKey = new Map(discovered.map((d) => [d.key, d.el]));
+      const firstNonPinned = meaningfulKids[0];
+      const anchor = document.createComment("vdo-anchor");
+      itemsHost.insertBefore(anchor, firstNonPinned);
+      let cursor = anchor;
+      orderedKeys.forEach((k) => {
+        const el = byKey.get(k);
+        if (!el) return;
+        if (cursor.nextSibling !== el) itemsHost.insertBefore(el, cursor.nextSibling);
+        cursor = el;
+        if (hidSet.has(k)) {
+          el.hidden = true;
+          el.setAttribute("data-vdo-hidden", "1");
+        } else {
+          if (el.getAttribute("data-vdo-hidden") === "1") el.hidden = false;
+          el.removeAttribute("data-vdo-hidden");
+        }
+      });
+      anchor.remove();
+    }
+
+    const visCount = allItems.filter((d) => !hidSet.has(d.key)).length;
+    const totCount = allItems.length;
 
     if (visCount === 0) {
       const empty = document.createElement("div");
       empty.className = "vdo-empty";
       empty.setAttribute("role", "status");
       empty.innerHTML =
-        '<strong>Tous les éléments de cette fenêtre sont masqués</strong>' +
-        '<p>Ouvrez Options d’affichage pour cocher les éléments que vous souhaitez afficher.</p>' +
+        '<strong>Toutes les sections de cette fenêtre sont masquées</strong>' +
+        '<p>Ouvrez Options d’affichage pour cocher les sections à réafficher.</p>' +
         '<div class="vdo-empty-acts">' +
           '<button type="button" class="btn s" data-vdo-open="' + escTxt(vk) + '">Ouvrir Options d’affichage</button>' +
           '<button type="button" class="btn g s" data-vdo-showall="' + escTxt(vk) + '">Tout afficher</button>' +
@@ -59749,25 +60572,24 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       const hasGf = window.__vdoHasGfbar(vk);
       const gfVis = hasGf ? window.__vdoIsGfbarVisible(vk) : false;
       const gfBtnHtml = hasGf
-        ? '<button type="button" class="btn g s vdo-gfbar-btn ' + (gfVis ? "is-on" : "is-off") + '" data-vdo-gfbar-tog="' + escTxt(vk) + '" aria-pressed="' + (gfVis ? "true" : "false") + '" title="' + (gfVis ? "Masquer le « Filtre produits » de cette vue" : "Afficher le « Filtre produits » dans cette vue") + '">' + VDO_FILTER_SVG + '<span>Filtre produits</span></button>'
+        ? '<button type="button" class="btn g s vdo-gfbar-btn ' + (gfVis ? "is-on" : "is-off") + '" data-vdo-gfbar-tog="' + escTxt(vk) + '" aria-pressed="' + (gfVis ? "true" : "false") + '">' + VDO_FILTER_SVG + '<span>Filtre produits</span></button>'
         : '';
       tb.innerHTML =
         '<div class="vdo-toolbar-l">' +
           '<span class="vdo-toolbar-ico">' + VDO_SLIDERS_SVG + '</span>' +
           '<div class="vdo-toolbar-txt">' +
             '<strong>Options d’affichage</strong>' +
-            '<small>Choisissez les éléments à afficher et leur emplacement</small>' +
+            '<small>Choisissez les sections à afficher et leur ordre</small>' +
           '</div>' +
         '</div>' +
         '<div class="vdo-toolbar-acts">' +
-          '<span class="vdo-cnt-tag">' + visCount + ' / ' + totCount + ' affichés</span>' +
+          '<span class="vdo-cnt-tag">' + visCount + ' / ' + totCount + ' affichées</span>' +
           gfBtnHtml +
           '<button type="button" class="btn g s" data-vdo-open="' + escTxt(vk) + '">' + VDO_SLIDERS_SVG + '<span>Configurer</span></button>' +
           '<button type="button" class="btn g s" data-vdo-reset="' + escTxt(vk) + '"' + (isDef ? " disabled" : "") + '>Réinitialiser</button>' +
-          '<button type="button" class="btn g s" data-vdo-hidebar="' + escTxt(vk) + '" title="Masquer cette barre d’outils">Masquer</button>' +
+          '<button type="button" class="btn g s" data-vdo-hidebar="' + escTxt(vk) + '">Masquer</button>' +
         '</div>';
-      // Insert after header / .gfb / .ord-filt-top
-      let ref = page.querySelector(":scope > .ord-filt-top") || page.querySelector(":scope > .gfb") || page.querySelector(":scope > header.saas-hd") || page.querySelector(":scope > .tvh") || page.querySelector(":scope > .bar");
+      let ref = page.querySelector(":scope > .ord-filt-top") || page.querySelector(":scope > .gfb") || page.querySelector(":scope > .calag-tabs") || page.querySelector(":scope > .dash-subtabs") || page.querySelector(":scope > header.saas-hd") || page.querySelector(":scope > .tr-hd") || page.querySelector(":scope > .tvh") || page.querySelector(":scope > .bar");
       if (ref && ref.parentNode === page) {
         ref.insertAdjacentElement("afterend", tb);
       } else {
@@ -59778,25 +60600,38 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
 
   window.__applyVdo = function (vk, rootEl) {
     if (!vk || !rootEl) return;
-    if (VDO_WL_SET.has(vk)) {
+    const effVk = getVdoEffectiveKey(vk);
+    if (VDO_WL_SET.has(effVk)) {
       const page = rootEl.querySelector(":scope > .saas-page") || rootEl;
-      ensureHeaderVdoButton(page, vk);
+      ensureHeaderVdoButton(page, effVk);
       return;
     }
-    applyVdoGeneric(vk, rootEl);
+    applyVdoGeneric(effVk, rootEl);
   };
 
   function getVdoDlgItems(vk) {
     const cat = vdoCatalog[vk] || [];
-    const liveKeys = cat.map((x) => x.key);
+    const fixedItems = cat.filter((x) => x.fixedOrder);
+    const movCat = cat.filter((x) => !x.fixedOrder);
+    const movKeys = movCat.map((x) => x.key);
     const labelMap = new Map(cat.map((x) => [x.key, x.label]));
-    const orderedKeys = vdoNormalizeOrder(vk, liveKeys);
+    const orderedMovKeys = vdoNormalizeOrder(vk, movKeys);
     const hidSet = window.__vdoGetHiddenSet(vk);
-    return orderedKeys.map((k) => ({
-      key: k,
-      label: labelMap.get(k) || k,
-      visible: !hidSet.has(k)
+    const out = fixedItems.map((it) => ({
+      key: it.key,
+      label: it.label,
+      visible: !hidSet.has(it.key),
+      fixedOrder: true
     }));
+    orderedMovKeys.forEach((k) => {
+      out.push({
+        key: k,
+        label: labelMap.get(k) || k,
+        visible: !hidSet.has(k),
+        fixedOrder: false
+      });
+    });
+    return out;
   }
 
   function applyVdoOrderChange(vk, newOrder) {
@@ -59835,7 +60670,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         '<div>' +
           '<div class="vdo-dlg-kicker">Options d’affichage</div>' +
           '<h3 id="vdo-dlg-title"></h3>' +
-          '<p>Cochez les éléments à afficher, puis modifiez leur emplacement avec ↑ ↓ ou par glisser-déposer.</p>' +
+          '<p>Cochez les sections à afficher, puis ajustez leur ordre avec ↑ ↓ ou par glisser-déposer.</p>' +
         '</div>' +
         '<button type="button" class="vdo-dlg-x" data-vdo-close="1" aria-label="Fermer">' + VDO_X_SVG + '</button>' +
       '</div>' +
@@ -59858,7 +60693,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         const row = mv.closest(".vdo-row");
         const key = row && row.dataset.vdoRowKey;
         const dir = mv.dataset.vdoMv;
-        const items = getVdoDlgItems(vdoDlgView);
+        const items = getVdoDlgItems(vdoDlgView).filter((x) => !x.fixedOrder);
         const keys = items.map((x) => x.key);
         const idx = keys.indexOf(key);
         const target = dir === "up" ? idx - 1 : idx + 1;
@@ -59905,6 +60740,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         if (typeof TABS !== "undefined" && Array.isArray(TABS)) {
           TABS.forEach(([id]) => { getVdoViewCfg(id).toolbar = true; });
         }
+        VDO_AGENDA_KEYS.forEach((id) => { getVdoViewCfg(id).toolbar = true; });
         saveVdoStore();
         if (typeof R === "function") R();
         renderVdoDlg();
@@ -59915,6 +60751,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         if (typeof TABS !== "undefined" && Array.isArray(TABS)) {
           TABS.forEach(([id]) => { getVdoViewCfg(id).toolbar = false; });
         }
+        VDO_AGENDA_KEYS.forEach((id) => { getVdoViewCfg(id).toolbar = false; });
         saveVdoStore();
         if (typeof R === "function") R();
         renderVdoDlg();
@@ -59969,19 +60806,19 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         if (cb) cb.focus();
       }
     });
-    // Pointer/touch drag-and-drop inside the modal list
+    // Pointer/touch drag-and-drop inside the modal list (movable rows only)
     dlg.addEventListener("pointerdown", (e) => {
       if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
       const grip = e.target.closest(".vdo-grip");
-      if (!grip) return;
+      if (!grip || grip.disabled) return;
       const row = grip.closest(".vdo-row");
       const list = row && row.closest(".vdo-list");
-      if (!row || !list) return;
+      if (!row || !list || row.classList.contains("is-fixed")) return;
       e.preventDefault();
       const rect = row.getBoundingClientRect();
       const slot = document.createElement("li");
       slot.className = "vdo-drop-slot";
-      slot.style.height = Math.max(38, Math.round(rect.height)) + "px";
+      slot.style.height = Math.max(40, Math.round(rect.height)) + "px";
       list.insertBefore(slot, row);
       row.classList.add("is-dragging");
       row.style.width = rect.width + "px";
@@ -60002,7 +60839,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
         ev.preventDefault();
         const dy = ev.clientY - vdoDragState.startY;
         vdoDragState.row.style.transform = "translate3d(0," + Math.round(dy) + "px,0)";
-        const sibs = [...vdoDragState.list.querySelectorAll(":scope > .vdo-row")].filter((el) => el !== vdoDragState.row);
+        const sibs = [...vdoDragState.list.querySelectorAll(":scope > .vdo-row:not(.is-fixed)")].filter((el) => el !== vdoDragState.row);
         let ref = null;
         for (const s of sibs) {
           const r = s.getBoundingClientRect();
@@ -60029,7 +60866,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
           st.list.insertBefore(st.row, st.slot);
           st.slot.remove();
         }
-        const newOrder = [...st.list.querySelectorAll(":scope > .vdo-row")].map((el) => el.dataset.vdoRowKey);
+        const newOrder = [...st.list.querySelectorAll(":scope > .vdo-row:not(.is-fixed)")].map((el) => el.dataset.vdoRowKey);
         if (vdoDlgView && newOrder.length) {
           applyVdoOrderChange(vdoDlgView, newOrder);
           renderVdoDlg();
@@ -60050,6 +60887,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     if (titleEl) titleEl.textContent = getVdoViewTitle(vk);
     if (!bodyEl) return;
     const items = getVdoDlgItems(vk);
+    const movItems = items.filter((x) => !x.fixedOrder);
     const visCount = items.filter((x) => x.visible).length;
     const tbOn = window.__vdoIsToolbarVisible(vk);
     const hasGf = window.__vdoHasGfbar(vk);
@@ -60071,52 +60909,80 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
           '</div>' +
         '</div>'
       : '';
+    const renderRow = (it, i) => {
+      if (it.fixedOrder) {
+        return (
+          '<li class="vdo-row is-fixed' + (it.visible ? "" : " is-off") + '" data-vdo-row-key="' + escTxt(it.key) + '">' +
+            '<span class="vdo-grip-spacer" aria-hidden="true"></span>' +
+            '<label class="vdo-row-lbl">' +
+              '<input type="checkbox" class="vdo-chk" data-vdo-key="' + escTxt(it.key) + '"' + (it.visible ? " checked" : "") + '>' +
+              '<span class="vdo-pos">' + (i + 1) + '</span>' +
+              '<span class="vdo-row-name">' + escTxt(it.label) + '</span>' +
+              (it.visible ? '<span class="vdo-fixed-tag">Position fixe</span>' : '<span class="vdo-off-tag">Masqué</span>') +
+            '</label>' +
+            '<div class="vdo-row-mvs is-fixed-note" aria-hidden="true"></div>' +
+          '</li>'
+        );
+      }
+      const movIdx = movItems.findIndex((x) => x.key === it.key);
+      return (
+        '<li class="vdo-row' + (it.visible ? "" : " is-off") + '" data-vdo-row-key="' + escTxt(it.key) + '">' +
+          '<button type="button" class="vdo-grip" aria-label="Glisser pour déplacer ' + escTxt(it.label) + '">' + VDO_GRIP_SVG + '</button>' +
+          '<label class="vdo-row-lbl">' +
+            '<input type="checkbox" class="vdo-chk" data-vdo-key="' + escTxt(it.key) + '"' + (it.visible ? " checked" : "") + '>' +
+            '<span class="vdo-pos">' + (i + 1) + '</span>' +
+            '<span class="vdo-row-name">' + escTxt(it.label) + '</span>' +
+            (it.visible ? "" : '<span class="vdo-off-tag">Masqué</span>') +
+          '</label>' +
+          '<div class="vdo-row-mvs">' +
+            '<button type="button" class="vdo-mv" data-vdo-mv="up" aria-label="Monter ' + escTxt(it.label) + '"' + (movIdx <= 0 ? " disabled" : "") + '>↑</button>' +
+            '<button type="button" class="vdo-mv" data-vdo-mv="down" aria-label="Descendre ' + escTxt(it.label) + '"' + (movIdx >= movItems.length - 1 ? " disabled" : "") + '>↓</button>' +
+          '</div>' +
+        '</li>'
+      );
+    };
     const listHtml = items.length
-      ? '<ul class="vdo-list" role="list" aria-label="Éléments de la fenêtre">' +
-          items.map((it, i) =>
-            '<li class="vdo-row' + (it.visible ? "" : " is-off") + '" data-vdo-row-key="' + escTxt(it.key) + '">' +
-              '<button type="button" class="vdo-grip" aria-label="Glisser pour déplacer ' + escTxt(it.label) + '" title="Glisser pour déplacer">' + VDO_GRIP_SVG + '</button>' +
-              '<label class="vdo-row-lbl">' +
-                '<input type="checkbox" class="vdo-chk" data-vdo-key="' + escTxt(it.key) + '"' + (it.visible ? " checked" : "") + '>' +
-                '<span class="vdo-pos">' + (i + 1) + '</span>' +
-                '<span class="vdo-row-name">' + escTxt(it.label) + '</span>' +
-                (it.visible ? "" : '<span class="vdo-off-tag">Masqué</span>') +
-              '</label>' +
-              '<div class="vdo-row-mvs">' +
-                '<button type="button" class="vdo-mv" data-vdo-mv="up" aria-label="Monter ' + escTxt(it.label) + '" title="Monter"' + (i === 0 ? " disabled" : "") + '>↑</button>' +
-                '<button type="button" class="vdo-mv" data-vdo-mv="down" aria-label="Descendre ' + escTxt(it.label) + '" title="Descendre"' + (i === items.length - 1 ? " disabled" : "") + '>↓</button>' +
-              '</div>' +
-            '</li>'
-          ).join("") +
+      ? '<ul class="vdo-list" role="list" aria-label="Sections de la fenêtre">' +
+          items.map(renderRow).join("") +
         '</ul>'
-      : '<p class="vdo-no-items">Aucun élément configurable détecté sur cette vue pour le moment.</p>';
+      : '<p class="vdo-no-items">Aucune section configurable détectée sur cette vue pour le moment.</p>';
 
-    const dlgVwHtml = (typeof window.__renderVwBarHtml === "function")
-      ? '<div class="vdo-vw-row" style="border-top:0;padding-top:0;margin-bottom:10px">' + window.__renderVwBarHtml(vk) + '</div>'
+    const dlgVwHtml = (!vk.startsWith("dash-agenda-") && typeof window.__renderVwBarHtml === "function")
+      ? '<div class="vdo-sec">' +
+          '<div class="vdo-sec-hd"><span>Mode d’affichage et densité</span></div>' +
+          '<div class="vdo-vw-row is-in-dlg">' + window.__renderVwBarHtml(vk) + '</div>' +
+        '</div>'
       : '';
     bodyEl.innerHTML =
       dlgVwHtml +
-      '<div class="vdo-tb-opt">' +
-        '<label class="vdo-tb-chk"><input type="checkbox" data-vdo-tb-chk="1"' + (tbOn ? " checked" : "") + '><span>Afficher la barre d’outils « Options d’affichage »</span></label>' +
-        '<div class="vdo-tb-bulk">' +
-          '<button type="button" class="btn g s" data-vdo-tb-all-on="1">Activer partout</button>' +
-          '<button type="button" class="btn g s" data-vdo-tb-all-off="1">Masquer partout</button>' +
+      '<div class="vdo-sec">' +
+        '<div class="vdo-sec-hd"><span>Barres d’outils de la fenêtre</span></div>' +
+        '<div class="vdo-sec-stack">' +
+          '<div class="vdo-tb-opt">' +
+            '<label class="vdo-tb-chk"><input type="checkbox" data-vdo-tb-chk="1"' + (tbOn ? " checked" : "") + '><span>Afficher la barre d’outils « Options d’affichage »</span></label>' +
+            '<div class="vdo-tb-bulk">' +
+              '<button type="button" class="btn g s" data-vdo-tb-all-on="1">Activer partout</button>' +
+              '<button type="button" class="btn g s" data-vdo-tb-all-off="1">Masquer partout</button>' +
+            '</div>' +
+          '</div>' +
+          gfOptHtml +
         '</div>' +
       '</div>' +
-      gfOptHtml +
-      '<div class="vdo-list-meta">' +
-        '<span class="vdo-list-meta-cnt">' + visCount + ' / ' + items.length + ' éléments affichés</span>' +
-        '<div class="vdo-list-meta-acts">' +
-          '<button type="button" class="btn g s" data-vdo-dlg-all="1"' + (visCount === items.length ? " disabled" : "") + '>Tout afficher</button>' +
-          '<button type="button" class="btn g s" data-vdo-dlg-none="1"' + (visCount === 0 ? " disabled" : "") + '>Tout masquer</button>' +
-          '<button type="button" class="btn g s" data-vdo-dlg-reset="1"' + (isDef ? " disabled" : "") + '>Réinitialiser</button>' +
+      '<div class="vdo-sec">' +
+        '<div class="vdo-list-meta">' +
+          '<div class="vdo-sec-hd is-inline"><span>Sections de cette fenêtre</span><span class="vdo-list-meta-cnt">' + visCount + ' / ' + items.length + ' affichées</span></div>' +
+          '<div class="vdo-list-meta-acts">' +
+            '<button type="button" class="btn g s" data-vdo-dlg-all="1"' + (visCount === items.length ? " disabled" : "") + '>Tout afficher</button>' +
+            '<button type="button" class="btn g s" data-vdo-dlg-none="1"' + (visCount === 0 ? " disabled" : "") + '>Tout masquer</button>' +
+            '<button type="button" class="btn g s" data-vdo-dlg-reset="1"' + (isDef ? " disabled" : "") + '>Réinitialiser</button>' +
+          '</div>' +
         '</div>' +
-      '</div>' +
-      listHtml;
+        listHtml +
+      '</div>';
   }
 
   window.__openVdo = function (vk) {
-    vdoDlgView = vk || (typeof tab !== "undefined" ? tab : "dash");
+    vdoDlgView = vk || getVdoEffectiveKey(typeof tab !== "undefined" ? tab : "dash");
     const dlg = ensureVdoDlg();
     renderVdoDlg();
     if (!dlg.open) dlg.showModal();
@@ -61167,7 +62033,7 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
     if (isIconOnly) {
       const aria = first ? fmtDcfDaysAria(first.days, first.label) : (dCfg.lbl || "Compteur de jours");
       fab.innerHTML =
-        '<button type="button" class="dcf-fab-btn" data-dcf-open-cal="1" aria-label="' + dcfEsc(aria) + '" title="' + dcfEsc(aria) + '" aria-expanded="' + String(!!dcf.open) + '">' +
+        '<button type="button" class="dcf-fab-btn" data-dcf-open-cal="1" aria-label="' + dcfEsc(aria) + '" data-ui-title="' + dcfEsc(aria) + '" aria-expanded="' + String(!!dcf.open) + '">' +
           DCF_CAL_SVG +
         "</button>";
       syncDcfFabVisibility();
@@ -61218,10 +62084,10 @@ html[data-t="d"] input[type="checkbox"].saas-ord-psq:checked{
       : ' data-dcf-open-cal="1"';
     fab.innerHTML =
       '<div class="dcf-fab-hd">' +
-        '<button type="button" class="dcf-fab-btn"' + headClickAttr + ' aria-label="' + dcfEsc(ariaSummary) + '" aria-expanded="' + String(!!dcf.open) + '" title="' + dcfEsc(ariaSummary + " — cliquer pour ouvrir") + '">' +
+        '<button type="button" class="dcf-fab-btn"' + headClickAttr + ' aria-label="' + dcfEsc(ariaSummary) + '" data-ui-title="' + dcfEsc(ariaSummary) + '" aria-expanded="' + String(!!dcf.open) + '">' +
           headInner +
         "</button>" +
-        '<button type="button" class="dcf-fab-colbtn" aria-label="' + (isCol ? "Déplier le compteur de jours" : "Réduire le compteur de jours") + '" title="' + (isCol ? "Déplier" : "Réduire") + '">' +
+        '<button type="button" class="dcf-fab-colbtn" aria-label="' + (isCol ? "Déplier le compteur de jours" : "Réduire le compteur de jours") + '" data-ui-title="' + (isCol ? "Déplier" : "Réduire") + '">' +
           colSvg +
         "</button>" +
       "</div>" +
